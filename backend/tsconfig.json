@@ -1,0 +1,12 @@
+{
+    "compilerOptions": {
+        "target" : "ES2022", //which java version
+        "module" : "commonjs", // the module system the output uses
+        "rootDir": "src",
+        "outDir" : "dist",
+        "strict" : true, //ts rules and less forgiving
+        "esModuleInterop" : true,
+        "skipLibCheck" : true
+    },
+    "include" : ["src"]
+}
