@@ -8,6 +8,14 @@ const PORT = 3000;
 app.get("/", (req, res) => {
     res.json({ message: "To do "});
 });
+
+const { sequelize} = require('./src/models/taskModel.ts')
+
+async function main(){
+    await sequelize.sync()
+}
+
+
 app.use(express.json());
 app.use('/api/tasks', taskrouter)   
 

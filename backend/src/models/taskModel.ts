@@ -1,10 +1,14 @@
 //for sequelizer, sequelizer is the translator between the javascript and the database, its the ORM, maps objects to rows in db
 //basically the hibernate in springboot
+//describes the table only
 import { sequelize } from "../config/database"; //to know what db
-import { Priority, Status, task } from "../types/task"; 
-import { DataTypes, Model } from "sequelize"; 
+import { Priority, Status, task} from "../types/task"; 
+import { DataTypes, Model, Optional} from "sequelize"; 
 
-export class Task extends Model<task>{ //each one takes its own row
+
+type TaskAttributesOptional = Optional<task, 'id' |'createdAt' |'updatedAt'>; //this says we dont need to fill them in because the DB will do it by itself.
+
+export class Task extends Model<task, TaskAttributesOptional>{ //each one takes its own row
     declare id: number;
     declare title: string;
     declare description: string;
@@ -40,7 +44,9 @@ Task.init( //learning the table structure
         status: {
             type: DataTypes.ENUM("todo", "in_progress", "completed"),
             allowNull:false
-        }
+        },
+        createdAt: DataTypes.DATE,
+        updatedAt: DataTypes.DATE,
     },
     {
         sequelize,
