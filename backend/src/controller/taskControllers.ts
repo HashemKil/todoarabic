@@ -1,7 +1,6 @@
 import { NextFunction, request, Request, Response } from "express";
-import { task } from "../model/task";
 import express from "express";
-
+import { task } from "../types/task";
 
 let tasks: task[] = [
     {id: 1, title: "Finish Project Setup", description: "Create repo and setup the backend", priority: "high", dueDate: new Date('2026-11-24'), status: "in_progress"},
@@ -83,5 +82,7 @@ export const deleteTasks = (req: Request<{id: string}>, res: Response) => {
     if(!findTaskIndex) return res.sendStatus(404);
     tasks.splice(findTaskIndex, 1);
     return res.status(200);
+
 };
 
+//the waiter

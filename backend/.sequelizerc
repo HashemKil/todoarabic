@@ -1,0 +1,10 @@
+const path = require("path"); //import
+
+module.exports= {
+    config: path.resolve("db", "config.js"),
+    "migrationsloc": path.resolve("db", "migrations"),
+    "seedersloc": path.resolve("db", "seeders")
+};
+
+
+//tells sequelizer where everything is
