@@ -4,12 +4,12 @@ export type Status = "todo" | "in_progress" | "completed";
 export const priorities: Priority[] = ["high", "medium", "low"];
 export const statuses: Status[] = ["todo", "in_progress", "completed"]; //for validation
 
-export interface task{ //what it will be like when it comes out of db
+export interface TaskAttribs{ //what it will be like when it comes out of db
         id: number;
         title: string;
         description: string;
         priority : Priority;
-        dueDate: Date;
+        dueDate: string;
         status: Status;
         createdAt? : Date;
         updatedAt? : Date;
