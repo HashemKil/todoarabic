@@ -9,33 +9,35 @@ module.exports = {
           allowNull : false,
           autoIncrement : true,
           primaryKey : true,
-          type:Sequelizer.INTEGER
+          type:Sequelize.INTEGER
         },
         title:{
-          type: DataTypes.STRING,
+          type: Sequelize.STRING,
           allowNull : false
-        }
+        },
         description: {
-          type: DataTypes.STRING,
+          type: Sequelize.STRING,
           allowNull:false
         },
         priority: {
-            type: DataTypes.ENUM("high", "medium", "low"), //can only hold these values
+            type: Sequelize.ENUM("high", "medium", "low"), //can only hold these values
             allowNull: false
         },
         dueDate: {
-            type: DataTypes.DATEONLY, //notime
+            type: Sequelize.DATEONLY, //notime
             allowNull: false
        },
         status: {
-            type: DataTypes.ENUM("todo", "in_progress", "completed"),
+            type: Sequelize.ENUM("todo", "in_progress", "completed"),
             allowNull:false
         },
         createdAt:{ 
-          type : DataTypes.DATE 
+          type : Sequelize.DATE ,
+          allowNull: false
         },
         updatedAt: {
-          type : DataTypes.DATE 
+          type : Sequelize.DATE, 
+          allowNull: false
         }
     })
   },
