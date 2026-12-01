@@ -1,8 +1,8 @@
 import { NextFunction, request, Request, Response } from "express";
 import express from "express";
-import { task } from "../types/task";
+import { TaskAttribs } from "../types/task";
 
-let tasks: task[] = [
+let tasks: TaskAttribs[] = [
     {id: 1, title: "Finish Project Setup", description: "Create repo and setup the backend", priority: "high", dueDate: new Date('2026-11-24'), status: "in_progress"},
     {id: 2, title: "Build Task APIs", description: "Implement CRUD endpoints", priority: "medium", dueDate: new Date('2026-11-25'), status: "todo"},   
     {id: 3, title: "Create React UI", description: "Build the task list and form", priority: "medium", dueDate: new Date('2026-11-26'), status: "todo"},

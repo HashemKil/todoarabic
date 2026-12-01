@@ -11,18 +11,22 @@ app.get("/", (req, res) => {
     res.json({ message: "To do "});
 });
 
-async function main(){
-    await sequelize.sync()
-}
-
-
 app.use(express.json());
 app.use('/api/tasks', taskrouter)   
 
-app.listen(PORT, () => {
-    console.log('Server running on ${PORT}');
-});
 
-main()
+async function main(){
+    try{
+        await sequelize.authenticate();
+        console.log("Connected")
 
+        app.listen(PORT, () => {
+        console.log('Server running on ${PORT}');
+    });
+ } catch(error){
+        console.error(error);
+    }
+}
+
+main();
 //the front door
