@@ -27,8 +27,6 @@ export class Task extends Model<TaskAttribs, TaskAttributesOptional>{
     title!:string;
     @Column({
         type:DataType.STRING,
-        primaryKey: true,
-        autoIncrement:true,
         allowNull:false
     })
     description!:string;
@@ -38,7 +36,7 @@ export class Task extends Model<TaskAttribs, TaskAttributesOptional>{
     })
     priority!: Priority;
     @Column({
-        type:DataType.STRING,
+        type:DataType.DATEONLY,
         allowNull:false
     })
     dueDate!: String;

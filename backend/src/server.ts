@@ -1,6 +1,6 @@
 import express from "express";
 import taskrouter from "./routes/taskRoutes";
-const { sequelize} = require('./models/taskModel.ts')
+const { sequelize} = require('./config/database')
 
 
 const app = express();
