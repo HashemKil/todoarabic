@@ -3,7 +3,7 @@ import * as taskService from "../services/taskService"
 import express from "express";
 import { MakeTaskInput, UpdateTask } from "../types/task";
 import { update } from "../repositories/taskRepository";
-
+//make class and inject inside it the service
 
 export async function makeTask(req: Request, res: Response){
     const data: MakeTaskInput = req.body;

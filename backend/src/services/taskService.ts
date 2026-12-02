@@ -1,6 +1,9 @@
 import * as taskRepository from "../repositories/taskRepository"; //imports all repo has to offer and put them into an object to be used.
 import { Task } from "../models/taskModel";
 import { MakeTaskInput, UpdateTask } from "../types/task";
+//make it a class instead of function 
+//inject repo, not make an object
+//controller inject the service inside of it.
 
 export async function getAllTasks(): Promise<Task[]> {
     return taskRepository.findAll();
