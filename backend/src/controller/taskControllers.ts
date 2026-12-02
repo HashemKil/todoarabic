@@ -27,7 +27,8 @@ export const addTask = (req: Request, res: Response) => {
     res.status(201);
 };
 
-export const getTasks = (req : Request, res : Response) => {
+export const getTasks =  async (req : Request, res : Response) => { //logic is wrong, if both are 1 
+    try{
     const priority = req.query.priority;
     const status = req.query.status;
     if(!priority){
@@ -46,6 +47,10 @@ export const getTasks = (req : Request, res : Response) => {
     console.log( 'Getting the tasks');
     res.status(201).json(filteredTasks);
     }
+}
+catch(err){
+    return res.sendStatus(500).json(err);
+}
 };
 
 export const getTasksByID = (req : Request<{id: string}>, res: Response) => {
