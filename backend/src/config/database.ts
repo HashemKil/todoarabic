@@ -1,5 +1,6 @@
-import { Sequelize } from "sequelize";
+import { Sequelize } from "sequelize-typescript";
 import dotenv from "dotenv";
+import {Task} from "../models/taskModel"
 
 dotenv.config(); //puts .env detials into process.env (object)
 
@@ -10,11 +11,15 @@ const dbHost = process.env.DB_HOST || "localhost" ;
 const dbport = Number(process.env.DB_PORT) || 5432; //convert into number
 //putting the values inside with the backupvalues || incase of any error.
 
-export const sequelize = new Sequelize(dbname, dbuser, dbpw, {
+export const sequelize = new Sequelize({
+    database:dbname,
+    username:dbuser,
+    password:dbpw,
     host: dbHost,
     port: dbport,
     dialect: "postgres",
-    logging: false
+    logging: false,
+    models: [Task]
 });
 
 //create connection using the values

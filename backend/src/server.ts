@@ -1,3 +1,4 @@
+import "reflect-metadata";
 import express from "express";
 import taskrouter from "./routes/taskRoutes";
 const { sequelize} = require('./config/database')
