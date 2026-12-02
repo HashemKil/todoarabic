@@ -1,5 +1,6 @@
 import "reflect-metadata";
 import express from "express";
+import cors from "cors";
 import taskrouter from "./routes/taskRoutes";
 const { sequelize} = require('./config/database')
 
@@ -12,6 +13,7 @@ app.get("/", (req, res) => {
     res.json({ message: "To do "});
 });
 
+app.use(cors());
 app.use(express.json());
 app.use('/api/tasks', taskrouter)   
 
