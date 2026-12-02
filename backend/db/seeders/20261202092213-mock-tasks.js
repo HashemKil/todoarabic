@@ -3,6 +3,7 @@
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
   async up (queryInterface, Sequelize) {
+    const forCurrent = new Date();
     await queryInterface.bulkInsert('tasks',
       [
         {
@@ -11,27 +12,35 @@ module.exports = {
           priority: 'high',
           dueDate: '2026-11-24',
           status: 'in_progress',
+          createdAt: forCurrent,
+          updatedAt: forCurrent
         },
         {
           title: 'Build task APIs',
           description: 'Implement CRUD endpoints',
           priority: 'medium',
           dueDate: '2026-11-25',
-          status: 'todo'
+          status: 'todo',
+          createdAt: forCurrent,
+          updatedAt: forCurrent
         },
         {
           title: 'Create React UI',
           description: 'Build the task list and form',
           priority: 'medium',
           dueDate: '2026-11-26',
-          status: 'todo'
+          status: 'todo',
+          createdAt: forCurrent,
+          updatedAt: forCurrent
         },
         {
           title: 'Test and fix issues',
           description: 'Test all features and fix bugs',
           priority: 'high',
           dueDate: '2026-11-27',
-          status: 'completed'
+          status: 'completed',
+          createdAt: forCurrent,
+          updatedAt: forCurrent
         }
       ]);
   },
