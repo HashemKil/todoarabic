@@ -1,17 +1,27 @@
 import SummaryCards from "../components/SummaryCards";
 import { faketasks } from "../data/taskData";
+import Filters from "../components/Filter";
 
 const TasksView = () => {
     const total = faketasks.length;
     const completed = faketasks.filter((task => task.status === "completed")).length;
     const pending = total-completed;
     return(
+    <>
+    <div className="justify-between flex">
+    <h1 className="text-3xl font-bold">Tasks</h1>
+    <button className="rounded-xl px-4 py-3 bg-indigo-800 text-white ml-5 w-30">Add Task</button>
+    </div>
     <div className="grid grid-cols-3 gap-6">
     <SummaryCards label="Total Tasks" count = {total} color = "blue"/>
     <SummaryCards label="Completed" count = {completed} color = "green"/>
     <SummaryCards label="Pending" count = {pending} color = "yellow"/>
     {/*a card with props which are like parameters, each one looks different depending on the input that we put */}
     </div>
+    <div>
+        <Filters/>
+    </div>
+    </>
     );
 };
 export default TasksView;

@@ -1,4 +1,6 @@
 import type { Task } from "../types/taskType";
+
+{/* we connect the fake tasks with the Task inside the type and then we can access it with Task.status*/}
 export const faketasks: Task[] = [
     {id:1, title:"Finish Project Setup", description: "Create repo and setup the backend", priority :"high", dueDate : "2026-11-24", status:"in_progress"},
     {id:2, title:"Build task APIs", description: "Implement CRUD endpoints", priority :"medium", dueDate : "2026-11-25", status:"todo"},
