@@ -2,13 +2,12 @@ import{ Routes, Route} from "react-router-dom";
 import Sidebar from "./components/Sidebar";
 import TasksView from "./pages/TasksView";
 import SummaryView from "./pages/SummaryView";
-import summaryCards from "./components/SummaryCards";
 function App(){
   return (
     <div className="bg-indigo-50 flex min-h-screen">
     <Sidebar />
-    <main>
-    <div className="min-h-screen rounded-2xl bg-slate 100 flex items-center justify-center">
+    <main className ="flex-1 p-6">  {/*flex-1 means take over all the remaining place */}
+    <div className="min-h-full rounded-2xl bg-white p-8 shadow-sm">
       <Routes>
         <Route path = "/" element={<TasksView/>}/>
         <Route path = "/summary" element={<SummaryView/>}/>
