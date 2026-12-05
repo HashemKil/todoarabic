@@ -1,6 +1,7 @@
 import SummaryCards from "../components/SummaryCards";
 import { faketasks } from "../data/taskData";
 import Filters from "../components/Filter";
+import TaskList from "../components/TaskList";
 
 const TasksView = () => {
     const total = faketasks.length;
@@ -20,6 +21,7 @@ const TasksView = () => {
     </div>
     <div>
         <Filters/>
+        <TaskList tasks={faketasks}/>
     </div>
     </>
     );
