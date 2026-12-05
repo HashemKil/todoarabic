@@ -10,7 +10,7 @@ const TasksView = () => {
     <>
     <div className="justify-between flex">
     <h1 className="text-3xl font-bold">Tasks</h1>
-    <button className="rounded-xl px-4 py-3 bg-indigo-800 text-white ml-5 w-30">Add Task</button>
+    <button className="rounded-xl px-4 py-3 bg-indigo-800 text-white ml-5 w-30 mb-3">Add Task</button>
     </div>
     <div className="grid grid-cols-3 gap-6">
     <SummaryCards label="Total Tasks" count = {total} color = "blue"/>
