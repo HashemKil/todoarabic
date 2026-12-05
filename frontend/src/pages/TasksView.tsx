@@ -5,7 +5,11 @@ import TaskList from "../components/TaskList";
 
 const TasksView = () => {
     const total = faketasks.length;
-    const completed = faketasks.filter((task => task.status === "completed")).length;
+    let completed = 0;
+    for(const task of faketasks){
+        if(task.status === "completed")
+            completed = completed+1;
+    }
     const pending = total-completed;
     return(
     <>

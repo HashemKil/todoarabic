@@ -15,8 +15,8 @@ const SLabel = ({ status } : Props) => {
        <>
         <select defaultValue={status} className={`rounded-lg px-3 py-1 text-sm font-medium ${statusClasses[status]}`}>
             <option value="todo">To Do</option>
-            <option value="todo">In Progress</option>
-            <option value="todo">Completed</option>
+            <option value="in_progress">In Progress</option>
+            <option value="completed">Completed</option>
         </select>
        </>
     );

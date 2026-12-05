@@ -33,8 +33,8 @@ const TaskList = ({tasks } : Props) => {
                             <td className="p-4">{task.dueDate}</td>
                             <td className="p-4"><SLabel status = {task.status}/></td>
                             <td className="p-4">
-                                <button className="border border-slate:100 rounded-xl mr-4 hover:bg-indigo-600 px-4 py-4">+</button>
-                                <button className="border border-slate:100 rounded-xl mr-4 hover:bg-indigo-600 px-4 py-4">-</button>
+                                <button className="border border-slate-300 rounded-xl mr-4 hover:bg-indigo-600 hover:text-white px-4 py-4">+</button>
+                                <button className="border border-slate-300 rounded-xl mr-4 hover:bg-indigo-600 hover:text-white px-4 py-4">-</button>
                             </td>
                         </tr>
                     ))}
@@ -45,3 +45,7 @@ const TaskList = ({tasks } : Props) => {
 };
 
 export default TaskList;
+
+
+{/*We have props being sent from the fake data, to the props from the Taskview, then we go through them and make them into rows, rows are made base don how many tasks are in the array  */}
+{/*.map will go through each item at a time, basically for every task in tasks, return a <tr> and show all of them here */}

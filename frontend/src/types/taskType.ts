@@ -5,7 +5,14 @@ export interface Task{
     title: string;
     description:string;
     priority : Priority;
-    dueDate: String;
+    dueDate: string;
+    status:Status;
+}
+export interface TaskEdit{
+    title:string;
+    description:string;
+    priority:Priority;
+    dueDate:string;
     status:Status;
 }
 
