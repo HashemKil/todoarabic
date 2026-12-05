@@ -16,9 +16,9 @@ const priorityLabels = {
     low : "Low"
 };
 
-const PLabel = ({priority } : Props) => {
+const PLabel = ({ priority } : Props) => {
     return(
-       <span className={'rounded-lg px-3 py-1 text-sm font-medium ${priorityClasses[priority]}'}>{priorityLabels[priority]}</span>
+       <span className={`rounded-lg px-3 py-1 text-sm font-medium ${priorityClasses[priority]}`}>{priorityLabels[priority]}</span>
     );
 };
 export default PLabel
