@@ -1,12 +1,12 @@
 import { FaCalendar } from "react-icons/fa";
-import { faketasks } from "../data/taskData";
+import type { Task } from "../types/taskType"
 import PLabel from "./PLabel";
 interface Props {
     tasks: Task[];
 }
 
 const priorityRank = {high : 3, medium : 2, low : 1};
-const statusLabels = {todo:}
+const statusLabels = {todo: "To Do", in_progress:"In Progress", completed:"Completed"}
 
 const UpComingCard = ({tasks}:Props) => {
     let upcoming: Task | null = null;
@@ -32,7 +32,7 @@ const UpComingCard = ({tasks}:Props) => {
     return(
         <>
             <div className="mt-8 rounded-2xl border border-slate-200 p-6">
-                <p className="text-xs font-semibold uppercase tracking-wide text-indigo-600">Next thing to do</p>
+                <p className="text-xs font-bold uppercase text-indigo-600">Next thing to do</p>
                 <h2 className="mt-2 text-2xl font-bold text-slate-900">{upcoming.title}</h2>
                 <p className="mt-1 text-slate-500">{upcoming.description}</p>
                 <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
