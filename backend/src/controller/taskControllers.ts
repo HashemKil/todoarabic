@@ -11,18 +11,18 @@ export class TaskController{
     constructor(taskService: TaskService){
         this.taskService = taskService;
     }
-     async  makeTask(req: Request, res: Response){
+     makeTask = async(req: Request, res: Response) => {
         const data: MakeTaskInput = req.body;
         const newTask = await this.taskService.createTask(data);
         res.status(201).json(newTask);
     }
 
-     async  getTasks(req: Request, res: Response){
+       getTasks = async(req: Request, res: Response) => {
         const tasks = await this.taskService.getAllTasks();
         res.status(200).json(tasks);
     }
 
-     async  getTaskById(req:Request, res:Response){
+       getTaskById = async(req:Request, res:Response) =>{
         const id = Number(req.params.id);
         const task = await this.taskService.getTasksByID(id);
         if(!task){
@@ -32,7 +32,7 @@ export class TaskController{
         res.status(200).json(task);
     }
 
-     async  updateTask(req:Request, res: Response){
+       updateTask = async(req:Request, res: Response)=>{
         const id = Number(req.params.id);
         const data: UpdateTask = req.body;
         const updatedTask = await this.taskService.updateTask(id,data);
@@ -43,7 +43,7 @@ export class TaskController{
         res.status(200).json(updatedTask);
     }
 
-     async  deleteTasks(req:Request, res: Response){
+       deleteTasks = async(req:Request, res: Response)=>{
         const id = Number(req.params.id);
         const deleted = await this.taskService.deleteTasks(id);
         if(!deleted){

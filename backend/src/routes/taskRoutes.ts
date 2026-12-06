@@ -5,17 +5,17 @@ import { TaskController} from "../controller/taskControllers";
 export const startRouter = (taskController : TaskController) => {
     const taskrouter = Router();
 
-taskrouter.post('/', taskController.makeTask);
+    taskrouter.post('/', taskController.makeTask);
 
-taskrouter.get('/', taskController.getTasks);
+    taskrouter.get('/', taskController.getTasks);
 
-taskrouter.get('/:id', taskController.getTaskById);
+    taskrouter.get('/:id', taskController.getTaskById);
 
-taskrouter.patch('/:id', taskController.updateTask);
+    taskrouter.patch('/:id', taskController.updateTask);
 
-taskrouter.delete('/:id', taskController.deleteTasks);
+    taskrouter.delete('/:id', taskController.deleteTasks);
 
-return taskrouter;
+    return taskrouter;
 
 };
 //the menu
