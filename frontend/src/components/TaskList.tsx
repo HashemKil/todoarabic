@@ -1,6 +1,9 @@
 import type { Task } from "../types/taskType";
 import PLabel from "./PLabel";
 import SLabel from "./SLabel";
+import { FaTrash, FaPen} from "react-icons/fa";
+import { useState } from "react";
+import DeleteModal from "./DeleteModal";
 
 interface Props { 
     tasks: Task[];
@@ -8,6 +11,7 @@ interface Props {
 
 
 const TaskList = ({tasks } : Props) => {
+    const [open, setOpen] = useState(false);
     return(
         <>  
             <table className ="mt-3 w-full">
@@ -33,13 +37,29 @@ const TaskList = ({tasks } : Props) => {
                             <td className="p-4">{task.dueDate}</td>
                             <td className="p-4"><SLabel status = {task.status}/></td>
                             <td className="p-4">
-                                <button className="border border-slate-300 rounded-xl mr-4 hover:bg-indigo-600 hover:text-white px-4 py-4">+</button>
-                                <button className="border border-slate-300 rounded-xl mr-4 hover:bg-indigo-600 hover:text-white px-4 py-4">-</button>
+                                <button className="cursor-point btn px-3"><FaPen size={16}color="blue"/></button>
+                                <button className="cursor-point btn px-3" onClick={()=> setOpen(true)}><FaTrash size={16}color="red"/></button>
+
+                                <DeleteModal open={open} onClose={() => setOpen(false)}>
+                                    <FaTrash size={40}color="red" className="justify-center mx-auto my-auto"/>
+                                    <div className="mx-auto my-4 w-48">
+                                        <h3 className="text-lg font-black text-gray-800 py-1">Confirm Delete</h3>
+                                        <p className="text-sm text-gray-500 py-1">Are you sure you want to delete?</p>
+                                        <div className="flex gap-4">
+                                            <button className="btn w-full rounded-xl border py-1">Delete</button>
+                                            <button className="btn w-full rounded-xl py-1" onClick={()=>setOpen(false)}>Cancel</button>
+                                        </div>
+                                    </div>
+                                </DeleteModal>
+
+
                             </td>
                         </tr>
                     ))}
                 </tbody>
             </table>
+
+            
         </>
     );
 };
