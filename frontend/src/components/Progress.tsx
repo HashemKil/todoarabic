@@ -1,6 +1,6 @@
 
 import { faketasks } from "../data/taskData";
-const ProgressBar =()=>{
+const Progress =()=>{
         const total = faketasks.length;
         let completed = 0;
         for(const task of faketasks){
@@ -11,8 +11,12 @@ const ProgressBar =()=>{
 
         return(
             <>
-                <div className="bg-white border mx-auto">
-                    <div className=""></div>
+                <div>
+                    <h1 className="text-lg">You are {calculatedPercent} % done with all tasks!</h1>
+                </div>
+
+                <div>
+                    <h1 className="text-lg">Upcoming Task:</h1>
                 </div>
 
             </>
@@ -22,4 +26,4 @@ const ProgressBar =()=>{
         );
 
 }
-export default ProgressBar;
+export default Progress;

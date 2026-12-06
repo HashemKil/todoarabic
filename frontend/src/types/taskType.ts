@@ -8,7 +8,7 @@ export interface Task{
     dueDate: string;
     status:Status;
 }
-export interface TaskEdit{
+export interface TaskInput{
     title:string;
     description:string;
     priority:Priority;

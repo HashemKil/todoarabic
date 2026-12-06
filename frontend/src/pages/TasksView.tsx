@@ -20,7 +20,7 @@ const TasksView = () => {
 
         <div className="justify-between flex">
         <h1 className="text-3xl font-bold">Tasks</h1>
-        <button onClick={()=> setOpen(true)} className="rounded-xl px-4 py-3 bg-indigo-800 text-white ml-5 w-30 mb-3"> <div className="flex justify"> <FaPlus size={20}  className="px-1"/> <p className="justify flex">Add Task </p></div></button>
+        <button onClick={()=> setOpen(true)} className="rounded-xl px-4 py-3 bg-indigo-800 text-white ml-5 w-30 mb-3"> <div className="flex items-center gap-2"> <FaPlus size={20}  className="px-1"/> <p>Add Task </p></div></button>
         <AddTask open={open} onClose={()=> setOpen(false)}>
             <h1 className="text-lg font-black text-gray-800 py-1">Add Task</h1>
             <form>
