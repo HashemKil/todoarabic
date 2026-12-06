@@ -5,9 +5,14 @@ import TaskList from "../components/TaskList";
 import { FaPlus} from "react-icons/fa";
 import { useState } from "react";
 import AddTask from "../components/AddTask";
+import TaskModals from "../components/TaskModals";
 
 const TasksView = () => {
     const [open, setOpen] = useState(false);
+    const [editTask, setEditTask] useState<Task | null>(null);
+    const [deleteTask, setDeleteTask] = useState<Task | null>(null);
+
+
     const total = faketasks.length;
     let completed = 0;
     for(const task of faketasks){
@@ -15,50 +20,34 @@ const TasksView = () => {
             completed = completed+1;
     }
     const pending = total-completed;
+
+
+    const openAdd = () => {
+        setEditTask(null);
+        setOpen(true);
+    };
+
+    const openEdit = (task :Task) => {
+        setEditTask(task);
+        setOpen(true);
+    };
+    const handlingSave = (data : TaskInput) => {
+        console.log("save", data);
+        setOpen(false);
+    };
+    const handlingConfirmDelete = () => {
+        console.log("delete", deleteTask);
+        setDeleteTask(null);
+    };
     return(
     <>
 
         <div className="justify-between flex">
         <h1 className="text-3xl font-bold">Tasks</h1>
-        <button onClick={()=> setOpen(true)} className="rounded-xl px-4 py-3 bg-indigo-800 text-white ml-5 w-30 mb-3"> <div className="flex items-center gap-2"> <FaPlus size={20}  className="px-1"/> <p>Add Task </p></div></button>
-        <AddTask open={open} onClose={()=> setOpen(false)}>
-            <h1 className="text-lg font-black text-gray-800 py-1">Add Task</h1>
-            <form>
-            <div className="mt-8 flex items-center justify-between flex grid grid-cols-2">
-            <label htmlFor="title">Title:</label>
-            <input id="title" type="text" placeholder="Title" className="rounded-xl border border-slate-200 px-4 py-3 text-slate-700"/>
-            <label htmlFor="description">Description:</label>
-            <input id="description"type="text" placeholder="Description" className="rounded-xl border border-slate-200 px-4 py-3 text-slate-700"/>
-            </div>
-            <div className="mt-8 flex items-center justify-between flex gap-4 grid grid-cols-2">
-            <label htmlFor="priority">Priority:</label>
-            <select id="priority" className="rounded-xl border border-slate-200 px-4 py-3 text-slate-700"> 
-                    <option value = "all">All Priorities</option>
-                    <option value = "todo">High</option>
-                    <option value = "in_progress">Medium</option>
-                    <option value = "completed">Low</option>
-                </select>
-            </div>
-            <div className="justify-between flex grid grid-cols-2">
-            <label htmlFor="date">Due Date:</label>
-            <input id="date" type="date" className="rounded-xl border border-slate-200 px-4 py-3 text-slate-700 mt-2"/>
-            </div>
-            <div className="justify-between flex grid grid-cols-2">
-            <label htmlFor="status">Status:</label>
-            <select id="status" className="rounded-xl border border-slate-200 px-4 py-3 text-slate-700"> 
-                    <option value = "all">All Statuses</option>
-                    <option value = "todo">To Do</option>
-                    <option value = "in_progress">In Progress</option>
-                    <option value = "completed">Completed</option>
-                </select>
-            </div>
-            <div className="flex gap-2 justify-center mt-10">
-                 <button className="rounded-xl border border-slate-200 px-4 py-3 text-slate-700 bg-white-300 hover:bg-indigo-500 hover:text-gray-100">Add</button>
-                 <button className="rounded-xl border border-slate-200 px-4 py-3 text-slate-700 bg-white-300 hover:bg-indigo-500 hover:text-gray-100" onClick={()=>setOpen(false)}>Cancel</button>
-            </div>
-            </form>
-        </AddTask>
+        <button onClick={openAdd} className="rounded-xl px-4 py-3 bg-indigo-800 text-white ml-5 w-30 mb-3"> <div className="flex items-center gap-2"> <FaPlus size={20}  className="px-1"/> <p>Add Task </p></div></button>
         </div>
+        
+        
         <div className="grid grid-cols-3 gap-1">
             <div>
             <SummaryCards label="Total Tasks" count = {total} color = "blue" icon="list"/>
@@ -71,10 +60,24 @@ const TasksView = () => {
             </div>
             {/*a card with props which are like parameters, each one looks different depending on the input that we put */}
         </div>
-        <div>
+        
             <Filters/>
-            <TaskList tasks={faketasks}/>
-        </div>
+            <TaskList tasks={faketasks} onEdit={openEdit} onDelete={deleteTask}/>
+        
+        <TaskModals open={open} onClose={() => setOpen(false)}> {open && (<TaskForm task={editTask} onSave={handlingSave} onCancel={()=>setOpen(false)} />)}</TaskModals>
+        <TaskModals open={deleteTask !== null} onClose={() => setDeleteTask(null)}>
+            <FaTrash size={40} color="red" className="mx-auto"/>
+            <div className="mx-auto my-4 w-56 text-center">
+                <h3 className="py-1 text-lg font-black text-gray-800">Confirm Delete</h3>
+                <p className="py-1 text-sm text-gray-500">Are you sure you want to delete?</p>
+                <div className="mt-4 flex gap-4">
+                    <button onClick={handlingConfirmDelete} className="w-full rounded-xl bg-red py-2 text-white hover:bg-red-700">Delete</button>
+                    <button onClick={()=> setDeleteTask(null)} className="w-full rounded-xl border border-slate-200 py-2 text-slate-700">Cancel</button>
+                </div>
+            </div>
+        </TaskModals>
+
+
     </>
     );
 };

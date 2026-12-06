@@ -18,14 +18,7 @@ const Progress =()=>{
                     <h1 style={{fontSize: '120px', fontWeight: 'bold'}}>{calculatedPercent} %</h1>
                 </div>
 
-                <div className="justify-center items-center flex">
-                    <h1 className="text-lg">Upcoming Task:</h1>
-                </div>
-
             </>
-        
-        
-        
         );
 
 }

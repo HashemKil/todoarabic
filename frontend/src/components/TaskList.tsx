@@ -2,16 +2,15 @@ import type { Task } from "../types/taskType";
 import PLabel from "./PLabel";
 import SLabel from "./SLabel";
 import { FaTrash, FaPen, FaCalendar} from "react-icons/fa";
-import { useState } from "react";
-import DeleteModal from "./DeleteModal";
 
 interface Props { 
     tasks: Task[];
+    onEdit:(task: Task) => void;
+    onDelete: (task: Task) => void;
 }
 
 
-const TaskList = ({tasks } : Props) => {
-    const [open, setOpen] = useState(false);
+const TaskList = ({tasks, onEdit, onDelete } : Props) => {
     return(
         <>  
             <table className ="mt-3 w-full">
@@ -37,22 +36,8 @@ const TaskList = ({tasks } : Props) => {
                             <td className="p-4"> <div className="flex items-center gap-2"><FaCalendar/>{task.dueDate}</div></td>
                             <td className="p-4"><SLabel status = {task.status}/></td>
                             <td className="p-4">
-                                <button className="cursor-pointer px-3"><FaPen size={16}color="blue"/></button>
-                                <button className="cursor-pointer px-3" onClick={()=> setOpen(true)}><FaTrash size={16}color="red"/></button>
-
-                                <DeleteModal open={open} onClose={() => setOpen(false)}>
-                                    <FaTrash size={40}color="red" className="justify-center mx-auto my-auto"/>
-                                    <div className="mx-auto my-4 w-48">
-                                        <h3 className="text-lg font-black text-gray-800 py-1">Confirm Delete</h3>
-                                        <p className="text-sm text-gray-500 py-1">Are you sure you want to delete?</p>
-                                        <div className="flex gap-4">
-                                            <button className="rounded-xl border border-slate-200 px-4 py-3 text-slate-700 bg-white-300 hover:bg-indigo-500 hover:text-gray-100">Delete</button>
-                                            <button className="rounded-xl border border-slate-200 px-4 py-3 text-slate-700 bg-white-300 hover:bg-indigo-500 hover:text-gray-100" onClick={()=>setOpen(false)}>Cancel</button>
-                                        </div>
-                                    </div>
-                                </DeleteModal>
-
-
+                                <button className="cursor-pointer px-3" onClick={() => onEdit(task)}><FaPen size={16}/></button>
+                                <button className="cursor-pointer px-3" onClick={()=> onDelete(task)}><FaTrash size={16}color="red"/></button>
                             </td>
                         </tr>
                     ))}

@@ -6,7 +6,7 @@ interface Props{
 
 const statusClasses = {
     todo: "bg-red-100 text-red-700",
-    in_progress: "bg-yellow-100 text-yellow-700",
+    in_progress: "bg-indigo-100 text-indigo-700",
     completed: "bg-green-100 text-green-700"
 };
 
