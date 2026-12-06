@@ -1,7 +1,7 @@
 import type { Task } from "../types/taskType";
 import PLabel from "./PLabel";
 import SLabel from "./SLabel";
-import { FaTrash, FaPen} from "react-icons/fa";
+import { FaTrash, FaPen, FaCalendar} from "react-icons/fa";
 import { useState } from "react";
 import DeleteModal from "./DeleteModal";
 
@@ -34,7 +34,7 @@ const TaskList = ({tasks } : Props) => {
                                 <p className="text-slate:500">{task.description}</p>
                             </td>
                             <td className="p-4"><PLabel priority = {task.priority} /></td>
-                            <td className="p-4">{task.dueDate}</td>
+                            <td className="p-4"> <div className="flex justify"><FaCalendar/>{task.dueDate}</div></td>
                             <td className="p-4"><SLabel status = {task.status}/></td>
                             <td className="p-4">
                                 <button className="cursor-point btn px-3"><FaPen size={16}color="blue"/></button>
