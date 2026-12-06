@@ -5,7 +5,8 @@ const activeLink = 'rounded-xl px-4 py-3 bg-indigo-500 text-white';
 const inactiveLink = 'rounded-xl px-4 py-3 text-indigo-100 hover:bg-white/10';
 const Sidebar =()=>{
     return (
-        <aside className="w-64 bg-indigo-800 px-4 py-8">
+        <>
+        <aside className="w-64 bg-indigo-800 px-4 py-8 flex flex-col">
             <h1 className="mb-10 px-2 text-2xl font-bold text-white">To Do List</h1>
             <nav className = "flex flex-col gap-2"> 
                 <NavLink to="/" end  className={({isActive}) => (isActive ? activeLink : inactiveLink)}>
@@ -15,7 +16,12 @@ const Sidebar =()=>{
                 <div className="justify flex"><FaBook size={20}/> <p className="px-3">Summary</p></div>
                 </NavLink>
             </nav>
+            <div className="mt-auto">
+                <button className="rounded-xl border border-slate-200 px-4 py-3 text-slate-700 bg-white hover:bg-indigo-500 hover:text-gray-100">Log Out</button>
+            </div>
         </aside>
+        
+        </>
     );
 };
 export default Sidebar;

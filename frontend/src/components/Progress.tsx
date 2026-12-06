@@ -11,11 +11,14 @@ const Progress =()=>{
 
         return(
             <>
-                <div>
-                    <h1 className="text-lg">You are {calculatedPercent} % done with all tasks!</h1>
+                <div className="justify-center items-center flex">
+                    <h1 className="text-lg">Current Progress:</h1>
+                </div>
+                <div className="justify-center items-center flex">
+                    <h1 style={{fontSize: '120px', fontWeight: 'bold'}}>{calculatedPercent} %</h1>
                 </div>
 
-                <div>
+                <div className="justify-center items-center flex">
                     <h1 className="text-lg">Upcoming Task:</h1>
                 </div>
 

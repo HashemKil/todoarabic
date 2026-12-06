@@ -46,8 +46,8 @@ const TaskList = ({tasks } : Props) => {
                                         <h3 className="text-lg font-black text-gray-800 py-1">Confirm Delete</h3>
                                         <p className="text-sm text-gray-500 py-1">Are you sure you want to delete?</p>
                                         <div className="flex gap-4">
-                                            <button className="btn w-full rounded-xl border py-1">Delete</button>
-                                            <button className="btn w-full rounded-xl py-1" onClick={()=>setOpen(false)}>Cancel</button>
+                                            <button className="rounded-xl border border-slate-200 px-4 py-3 text-slate-700 bg-white-300 hover:bg-indigo-500 hover:text-gray-100">Delete</button>
+                                            <button className="rounded-xl border border-slate-200 px-4 py-3 text-slate-700 bg-white-300 hover:bg-indigo-500 hover:text-gray-100" onClick={()=>setOpen(false)}>Cancel</button>
                                         </div>
                                     </div>
                                 </DeleteModal>

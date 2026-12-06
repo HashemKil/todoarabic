@@ -2,7 +2,7 @@ import SummaryCards from "../components/SummaryCards";
 import { faketasks } from "../data/taskData";
 import Filters from "../components/Filter";
 import TaskList from "../components/TaskList";
-import { FaPlus, FaList, FaCheck, FaClock} from "react-icons/fa";
+import { FaPlus} from "react-icons/fa";
 import { useState } from "react";
 import AddTask from "../components/AddTask";
 
@@ -38,10 +38,10 @@ const TasksView = () => {
                     <option value = "in_progress">Medium</option>
                     <option value = "completed">Low</option>
                 </select>
-                <label htmlFor="date">Due Date:</label>
             </div>
             <div className="justify-between flex grid grid-cols-2">
-            <input id="date" type="date" className="rounded-xl border border-slate-200 px-4 py-3 text-slate-700"/>
+            <label htmlFor="date">Due Date:</label>
+            <input id="date" type="date" className="rounded-xl border border-slate-200 px-4 py-3 text-slate-700 mt-2"/>
             </div>
             <div className="justify-between flex grid grid-cols-2">
             <label htmlFor="status">Status:</label>
@@ -59,18 +59,15 @@ const TasksView = () => {
             </form>
         </AddTask>
         </div>
-        <div className="grid grid-cols-3 gap-6">
+        <div className="grid grid-cols-3 gap-1">
             <div>
-            <FaList size={20}/>
-            <SummaryCards label="Total Tasks" count = {total} color = "blue"/>
+            <SummaryCards label="Total Tasks" count = {total} color = "blue" icon="list"/>
             </div>
             <div>
-            <FaCheck size={20}/>
-            <SummaryCards label="Completed" count = {completed} color = "green"/>
+            <SummaryCards label="Completed" count = {completed} color = "green" icon="checkmark"/>
             </div>
             <div>
-                <FaClock size={20}/>
-            <SummaryCards label="Pending" count = {pending} color = "yellow"/>
+            <SummaryCards label="Pending" count = {pending} color = "yellow" icon="clock"/>
             </div>
             {/*a card with props which are like parameters, each one looks different depending on the input that we put */}
         </div>
