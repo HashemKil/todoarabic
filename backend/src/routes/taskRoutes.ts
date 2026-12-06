@@ -1,20 +1,21 @@
 import { Router } from "express";
 import express from "express";
-import { makeTask, deleteTasks, getTasks, getTaskById, updateTask} from "../controller/taskControllers";
+import { TaskController} from "../controller/taskControllers";
 
-const taskrouter = Router();
+export const startRouter = (taskController : TaskController) => {
+    const taskrouter = Router();
 
-taskrouter.post('/', makeTask);
+taskrouter.post('/', taskController.makeTask);
 
-taskrouter.get('/', getTasks);
+taskrouter.get('/', taskController.getTasks);
 
-taskrouter.get('/:id', getTaskById);
+taskrouter.get('/:id', taskController.getTaskById);
 
-taskrouter.patch('/:id', updateTask);
+taskrouter.patch('/:id', taskController.updateTask);
 
-taskrouter.delete('/:id', deleteTasks);
+taskrouter.delete('/:id', taskController.deleteTasks);
 
-export default taskrouter;
+return taskrouter;
 
-
+};
 //the menu
