@@ -33,10 +33,9 @@ const TaskForm=({task, onSave, onCancel}:Props) => {
 
                 <label htmlFor="priority">Priority:</label>
                 <select id="priority"  value = {priority}  onChange={(e) => setpriority(e.target.value as Priority)} className="rounded-xl border border-slate-200 px-4 py-3 text-slate-700"> 
-                    <option value = "all">All Priorities</option>
-                        <option value = "todo">High</option>
-                        <option value = "in_progress">Medium</option>
-                        <option value = "completed">Low</option>
+                        <option value = "high">High</option>
+                        <option value = "medium">Medium</option>
+                        <option value = "low">Low</option>
                     </select>
 
                 
@@ -46,7 +45,6 @@ const TaskForm=({task, onSave, onCancel}:Props) => {
 
                 <label htmlFor="status">Status:</label>
                 <select id="status" value = {status} onChange={(e)=>setStatus(e.target.value as Status)} className="rounded-xl border border-slate-200 px-4 py-3 text-slate-700"> 
-                        <option value = "all">All Statuses</option>
                         <option value = "todo">To Do</option>
                         <option value = "in_progress">In Progress</option>
                         <option value = "completed">Completed</option>

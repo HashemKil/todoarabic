@@ -2,14 +2,16 @@ import SummaryCards from "../components/SummaryCards";
 import { faketasks } from "../data/taskData";
 import Filters from "../components/Filter";
 import TaskList from "../components/TaskList";
-import { FaPlus} from "react-icons/fa";
+import { FaPlus, FaTrash} from "react-icons/fa";
 import { useState } from "react";
-import AddTask from "../components/AddTask";
 import TaskModals from "../components/TaskModals";
+import TaskForm from "../components/TaskForm";
+import type { Task, TaskInput } from "../types/taskType";
+
 
 const TasksView = () => {
     const [open, setOpen] = useState(false);
-    const [editTask, setEditTask] useState<Task | null>(null);
+    const [editTask, setEditTask]=useState<Task | null>(null);
     const [deleteTask, setDeleteTask] = useState<Task | null>(null);
 
 
@@ -62,7 +64,7 @@ const TasksView = () => {
         </div>
         
             <Filters/>
-            <TaskList tasks={faketasks} onEdit={openEdit} onDelete={deleteTask}/>
+            <TaskList tasks={faketasks} onEdit={openEdit} onDelete={setDeleteTask}/>
         
         <TaskModals open={open} onClose={() => setOpen(false)}> {open && (<TaskForm task={editTask} onSave={handlingSave} onCancel={()=>setOpen(false)} />)}</TaskModals>
         <TaskModals open={deleteTask !== null} onClose={() => setDeleteTask(null)}>
@@ -71,7 +73,7 @@ const TasksView = () => {
                 <h3 className="py-1 text-lg font-black text-gray-800">Confirm Delete</h3>
                 <p className="py-1 text-sm text-gray-500">Are you sure you want to delete?</p>
                 <div className="mt-4 flex gap-4">
-                    <button onClick={handlingConfirmDelete} className="w-full rounded-xl bg-red py-2 text-white hover:bg-red-700">Delete</button>
+                    <button onClick={handlingConfirmDelete} className="w-full rounded-xl bg-red-600 py-2 text-white hover:bg-red-700">Delete</button>
                     <button onClick={()=> setDeleteTask(null)} className="w-full rounded-xl border border-slate-200 py-2 text-slate-700">Cancel</button>
                 </div>
             </div>
