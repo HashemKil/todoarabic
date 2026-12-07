@@ -9,9 +9,22 @@ import * as actions from './redux/actionCreators/taskActions';
 const API_ENDPOINT_TASKS = 'http://localhost:3000/api/tasks';
 
 
-function* getData() {
+
+function* getTasks() {
     yield take(actionTypes.FETCH_TASKS_REQUEST);
     yield fork(fetchResource, API_ENDPOINT_TASKS, {type: actionTypes.FETCH_TASKS_SUCCESS});
+}
+function* addTasks(){
+    yield take(actionTypes.ADD_TASK_REQUEST);
+    yield fork(fetchResource, API_ENDPOINT_TASKS, {type: actionTypes.ADD_TASK_SUCCESS});
+}
+function* updateTasks(){
+    yield take(actionTypes.UPDATE_TASK_REQUEST);
+    yield fork(fetchResource, API_ENDPOINT_TASKS, {type: actionTypes.UPDATE_TASK_SUCCESS});
+}
+function* deleteTasks(){
+    yield take(actionTypes.DELETE_TASK_REQUEST);
+    yield fork(fetchResource, API_ENDPOINT_TASKS, {type: actionTypes.DELETE_TASK_SUCCESS});
 }
 
 function* fetchResource(resource, successAction){
