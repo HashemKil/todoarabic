@@ -24,8 +24,8 @@ const TaskForm=({task, onCancel, taskActions}:Props) => {
         event.preventDefault();
         const data = {title, description, priority, dueDate, status};
         
-        if(task){taskActions.updateTasks(task.id, data));}
-        else{taskActions.addTasks(data));}
+        if(task){taskActions.updateTasks(task.id, data);}
+        else{taskActions.addTasks(data);}
         onCancel();
     };
     return(
