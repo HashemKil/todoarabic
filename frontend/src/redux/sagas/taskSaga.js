@@ -1,40 +1,53 @@
-import { delay, takeEvery } from "redux-saga/effects";
-import { fork, call, put, spawn, take} from 'redux-saga/effects'
-import * as actionTypes from '../actionTypes/taskActionTypes'
-import { getTasks } from "../actionCreators/taskActions";
-import { all } from "axios";
-import * as actions from './redux/actionCreators/taskActions';
+import { call, put, takeEvery, takeLatest } from 'redux-saga/effects';
+import * as actionTypes from '../actionTypes/taskActionTypes';
+import * as actionCreators from '../actionCreators/taskActions';
+import apiClient from '../../services/api-client';
 
 
 const API_ENDPOINT_TASKS = 'http://localhost:3000/api/tasks';
 
 
-
 function* getTasks() {
-    yield take(actionTypes.FETCH_TASKS_REQUEST);
-    yield fork(fetchResource, API_ENDPOINT_TASKS, {type: actionTypes.FETCH_TASKS_SUCCESS});
+    try{
+        let tasks = yield call(() => fetch(API_ENDPOINT_TASKS).then(response => response.json()));
+        yield put(actionCreators.getTasksSuccess(tasks));
+    }
+    catch(error){
+        yield put(actionCreators.getTasksError(error.message));
+    }
 }
+
+
+
 function* addTasks(){
-    yield take(actionTypes.ADD_TASK_REQUEST);
-    yield fork(fetchResource, API_ENDPOINT_TASKS, {type: actionTypes.ADD_TASK_SUCCESS});
+    try{
+        let task = yield call(()=>fetch(API_ENDPOINT_TASKS, {method: 'POST', headers:{'Content-Type': 'application/json'}, body: JSON.stringify(actionCreators.tasks)}).then(response=>response.json()));
+        yield put(actionCreators.addTasksSuccess(task));
+    }
+    catch(error){
+        yield put (actionCreators.addTasksError(error.message));
+    }
 }
+
+
 function* updateTasks(){
-    yield take(actionTypes.UPDATE_TASK_REQUEST);
-    yield fork(fetchResource, API_ENDPOINT_TASKS, {type: actionTypes.UPDATE_TASK_SUCCESS});
+    try{
+        let task = yield call(()=>fetch(`${API_ENDPOINT_TASKS}/${actionCreators.id}`, {method: 'PATCH', headers:{'Content-Type': 'application/json'}, body: JSON.stringify(action.tasks)}).then(response=>response.json()));
+        yield put(actionCreators.updateTasksSuccess(task));
+    }
+    catch(error){
+        yield put(actionCreators.updateTasksError(error.message));
+    }
 }
+
+
+
 function* deleteTasks(){
-    yield take(actionTypes.DELETE_TASK_REQUEST);
-    yield fork(fetchResource, API_ENDPOINT_TASKS, {type: actionTypes.DELETE_TASK_SUCCESS});
+    try{
+        yield call(()=>fetch(`${API_ENDPOINT_TASKS}/${action.id}`, {method:'DELETE'}));
+        yield put(actionCreators.deleteTasksSuccess(action.id));
+    }
+    catch(error){
+        yield put(actionCreators.deleteTasksError(error.message));
+    }
 }
-
-function* fetchResource(resource, successAction){
-    const data = yield call(() => fetch(resource).then(r=> r.json()));
-    successAction.data = data;
-    console.log(successAction);
-    yield put(successAction)
-}
-
-export function* runGetData() {
-    yield all[getData()]
-}
-export default taskSaga;
