@@ -8,10 +8,10 @@ const PORT = 3000;
 
 async function main(){
     try{
-        await Database.getInstance().authenticate();
+        await Database.getInstance().connect();
 
         app.listen(PORT, () => {
-        console.log('Server running on ${PORT}');
+        console.log(`Server running on ${PORT}`);
     });
  } catch(error){
         console.error(error);

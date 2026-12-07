@@ -2,7 +2,6 @@
 //basically the hibernate in springboot
 //describes the table only
 import {Table, Column, Model, DataType, AllowNull, PrimaryKey, AutoIncrement} from "sequelize-typescript";
-import { sequelize } from "../config/database"; //to know what db
 import { Priority, Status, TaskAttribs} from "../types/task"; 
 import {Optional} from "sequelize"; 
 

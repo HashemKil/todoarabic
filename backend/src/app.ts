@@ -1,0 +1,25 @@
+import "reflect-metadata";
+import express from "express";
+import cors from "cors";
+import { TaskRepository } from "./repositories/taskRepository";
+import { TaskService } from "./services/taskService";
+import { TaskController } from "./controller/taskControllers";
+import { startRouter } from "./routes/taskRoutes";
+
+
+
+const app = express();
+
+const taskRepository = new TaskRepository();
+const taskService = new TaskService(taskRepository);
+const taskController = new TaskController(taskService);
+app.use(cors());
+app.use(express.json());
+
+app.get("/", (req, res) => {
+    res.json({ message: "To do "});
+});
+
+app.use('/api/tasks', startRouter(taskController));   
+
+export default app;
