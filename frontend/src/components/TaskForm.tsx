@@ -24,8 +24,8 @@ const TaskForm=({task, onCancel, taskActions}:Props) => {
         event.preventDefault();
         const data = {title, description, priority, dueDate, status};
         
-        if(task){dispatch(actionCreators.updateTasks(task.id, data));}
-        else{dispatch(actionCreators.addTasks(data));}
+        if(task){taskActions.updateTasks(task.id, data));}
+        else{taskActions.addTasks(data));}
         onCancel();
     };
     return(
@@ -68,4 +68,9 @@ const TaskForm=({task, onCancel, taskActions}:Props) => {
         </>
     );
 };
-export default TaskForm;
+function mapDispatchToProps(dispatch: Dispatch){
+    return {
+        taskActions: bindActionCreators(taskActionCreators, dispatch),
+    };
+}
+export default connect(null, mapDispatchToProps)(TaskForm);
