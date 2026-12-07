@@ -1,6 +1,5 @@
 import { configureStore } from "@reduxjs/toolkit";
-import taskReducer from "../reducers/taskReducer";
-
+import taskReducer from "../taskSlice";
 
 
 export const store = configureStore({

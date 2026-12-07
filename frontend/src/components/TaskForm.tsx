@@ -1,5 +1,7 @@
 import { useState } from "react";
 import type { Priority, Status, Task, TaskInput} from "../types/taskType";
+import { useDispatch } from "react-redux";
+import { taskSlice } from "../redux/taskSlice";
 
 interface Props{
     task: Task | null;
@@ -8,6 +10,7 @@ interface Props{
 }
 
 const TaskForm=({task, onSave, onCancel}:Props) => {
+    const dispatch = useDispatch();
     const [title, setTitle] = useState(task? task.title : "");
     const [description, setDescription] = useState(task? task.description : "");
     const [priority, setpriority] = useState<Priority>(task? task.priority : "low");
@@ -16,6 +19,8 @@ const TaskForm=({task, onSave, onCancel}:Props) => {
 
     const handleSubmit = (event : React.FormEvent) => {
         event.preventDefault();
+        const data = {title, description, priority, dueDate, status};
+        
         onSave({title, description, priority, dueDate, status});
     };
     return(
