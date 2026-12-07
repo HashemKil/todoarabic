@@ -40,6 +40,8 @@ async function main(){
 
 main();
 
+//database class should handle the connection and the instance should be singleton. getinstance and authenticate. 
+
 //the front door
 
 //1. We create the objects and link them

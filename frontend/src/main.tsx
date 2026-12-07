@@ -4,15 +4,9 @@ import {BrowserRouter} from 'react-router-dom';
 import './index.css';
 import App from './App.tsx';
 import { Provider } from 'react-redux';
-import { combineReducers, createStore, applyMiddleware } from 'redux';
-import createSagaMiddleware from 'redux-saga';
-import taskReducer from './redux/reducers/taskReducer.js';
-import taskSaga from '.redux/sagas/taskSaga.js';
+import { store } from "./redux/store/store.js";
 
-const sagaMiddleWare = createSagaMiddleware();
-const rootReducer = combineReducers({taskReducer});
-const store = createStore(rootReducer, applyMiddleware(sagaMiddleWare));
-sagaMiddleWare.run(taskSaga);
+
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

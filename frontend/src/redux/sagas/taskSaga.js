@@ -2,6 +2,7 @@ import { delay, takeEvery } from "redux-saga/effects";
 import { fork, call, put, spawn, take} from 'redux-saga/effects'
 import * as actionTypes from '../actionTypes/taskActionTypes'
 import { getTasks } from "../actionCreators/taskActions";
+import { all } from "axios";
 
 const API_ENDPOINT_TASKS = 'http://localhost:3000/api/tasks';
 
@@ -19,6 +20,6 @@ function* fetchResource(resource, successAction){
 }
 
 export function* runGetData() {
-    yield[getData()]
+    yield all[getData()]
 }
 export default taskSaga;

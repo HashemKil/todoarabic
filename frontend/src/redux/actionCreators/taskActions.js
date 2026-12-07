@@ -1,4 +1,4 @@
-import * as actionTypes from '../redux/actionTypes/taskActionTypes'
+import * as actionTypes from '../redux/actionTypes/taskActionTypes.js'
 
 export function getTasks(){
     return {type: actionTypes.FETCH_TASKS_REQUEST}
