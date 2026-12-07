@@ -13,7 +13,7 @@ export function getTasksError(error){
 }
 
 export function addTasks(tasks){
-    return {type: actionTypes.ADD_TASK_REQUEST}
+    return {type: actionTypes.ADD_TASK_REQUEST, tasks}
 }
 
 export function addTasksSuccess(tasks){
@@ -25,7 +25,7 @@ export function addTasksError(error){
 }
 
 export function updateTasks(id, tasks){
-    return {type: actionTypes.UPDATE_TASK_REQUEST}
+    return {type: actionTypes.UPDATE_TASK_REQUEST, id, tasks}
 }
 
 export function updateTasksSuccess(tasks){
@@ -37,11 +37,11 @@ export function updateTasksError(error){
 }
 
 export function deleteTasks(id){
-    return {type: actionTypes.DELETE_TASK_REQUEST}
+    return {type: actionTypes.DELETE_TASK_REQUEST, id}
 }
 
 export function deleteTasksSuccess(id){
-    return {type: actionTypes.DELETE_TASK_SUCCESS, tasks}
+    return {type: actionTypes.DELETE_TASK_SUCCESS, id}
 }
 
 export function deleteTasksError(error){
