@@ -1,4 +1,4 @@
-import * as actionTypes from '../redux/actionTypes/taskActionTypes.js'
+import * as actionTypes from '../actionTypes/taskActionTypes.js'
 
 export function getTasks(){
     return {type: actionTypes.FETCH_TASKS_REQUEST}
@@ -9,10 +9,10 @@ export function getTasksSuccess(tasks){
 }
 
 export function getTasksError(error){
-    return {type: actionTypes.ERROR, payload:error}
+    return {type: actionTypes.FETCH_TASKS_FAILURE, payload:error}
 }
 
-export function addTasks(){
+export function addTasks(tasks){
     return {type: actionTypes.ADD_TASK_REQUEST}
 }
 
@@ -21,10 +21,10 @@ export function addTasksSuccess(tasks){
 }
 
 export function addTasksError(error){
-    return {type: actionTypes.ERROR, payload:error}
+    return {type: actionTypes.ADD_TASK_FAILURE, payload:error}
 }
 
-export function updateTasks(){
+export function updateTasks(id, tasks){
     return {type: actionTypes.UPDATE_TASK_REQUEST}
 }
 
@@ -33,10 +33,10 @@ export function updateTasksSuccess(tasks){
 }
 
 export function updateTasksError(error){
-    return {type: actionTypes.ERROR, payload:error}
+    return {type: actionTypes.UPDATE_TASK_FAILURE, payload:error}
 }
 
-export function deleteTasks(){
+export function deleteTasks(id){
     return {type: actionTypes.DELETE_TASK_REQUEST}
 }
 
@@ -45,5 +45,5 @@ export function deleteTasksSuccess(tasks){
 }
 
 export function deleteTasksError(error){
-    return {type: actionTypes.ERROR, payload:error}
+    return {type: actionTypes.DELETE_TASK_FAILURE, payload:error}
 }
