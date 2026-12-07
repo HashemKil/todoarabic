@@ -5,11 +5,11 @@ export function getTasks(){
 }
 
 export function getTasksSuccess(tasks){
-    return {type: actionTypes.FETCH_TASKS_SUCCESS, payload:tasks}
+    return {type: actionTypes.FETCH_TASKS_SUCCESS, tasks}
 }
 
 export function getTasksError(error){
-    return {type: actionTypes.FETCH_TASKS_FAILURE, payload:error}
+    return {type: actionTypes.FETCH_TASKS_FAILURE, error}
 }
 
 export function addTasks(tasks){
@@ -17,11 +17,11 @@ export function addTasks(tasks){
 }
 
 export function addTasksSuccess(tasks){
-    return {type: actionTypes.ADD_TASK_SUCCESS, payload:tasks}
+    return {type: actionTypes.ADD_TASK_SUCCESS, tasks}
 }
 
 export function addTasksError(error){
-    return {type: actionTypes.ADD_TASK_FAILURE, payload:error}
+    return {type: actionTypes.ADD_TASK_FAILURE, error}
 }
 
 export function updateTasks(id, tasks){
@@ -29,21 +29,21 @@ export function updateTasks(id, tasks){
 }
 
 export function updateTasksSuccess(tasks){
-    return {type: actionTypes.UPDATE_TASK_SUCCESS, payload:tasks}
+    return {type: actionTypes.UPDATE_TASK_SUCCESS, tasks}
 }
 
 export function updateTasksError(error){
-    return {type: actionTypes.UPDATE_TASK_FAILURE, payload:error}
+    return {type: actionTypes.UPDATE_TASK_FAILURE, error}
 }
 
 export function deleteTasks(id){
     return {type: actionTypes.DELETE_TASK_REQUEST}
 }
 
-export function deleteTasksSuccess(tasks){
-    return {type: actionTypes.DELETE_TASK_SUCCESS, payload:tasks}
+export function deleteTasksSuccess(id){
+    return {type: actionTypes.DELETE_TASK_SUCCESS, tasks}
 }
 
 export function deleteTasksError(error){
-    return {type: actionTypes.DELETE_TASK_FAILURE, payload:error}
+    return {type: actionTypes.DELETE_TASK_FAILURE,error}
 }

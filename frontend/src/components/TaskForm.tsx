@@ -1,7 +1,11 @@
 import { useState } from "react";
 import type { Priority, Status, Task, TaskInput} from "../types/taskType";
 import { useDispatch } from "react-redux";
-import { taskSlice } from "../redux/taskSlice";
+import { addTask, taskSlice } from "../redux/taskSlice";
+
+
+ const dispatch = useDispatch();
+
 
 interface Props{
     task: Task | null;
@@ -10,7 +14,6 @@ interface Props{
 }
 
 const TaskForm=({task, onSave, onCancel}:Props) => {
-    const dispatch = useDispatch();
     const [title, setTitle] = useState(task? task.title : "");
     const [description, setDescription] = useState(task? task.description : "");
     const [priority, setpriority] = useState<Priority>(task? task.priority : "low");
@@ -21,7 +24,7 @@ const TaskForm=({task, onSave, onCancel}:Props) => {
         event.preventDefault();
         const data = {title, description, priority, dueDate, status};
         
-        onSave({title, description, priority, dueDate, status});
+        onSave({});
     };
     return(
         <>
@@ -56,7 +59,7 @@ const TaskForm=({task, onSave, onCancel}:Props) => {
                     </select>
                 </div>
             <div className="flex gap-2 justify-center mt-10">
-                 <button type="submit" className="rounded-xl border border-slate-200 px-4 py-3 text-slate-700 bg-white-300 hover:bg-indigo-500 hover:text-gray-100">{task ? "Save" : "Add"}</button>
+                 <button onClick = {() => dispatch(addTask(task))} type="submit" className="rounded-xl border border-slate-200 px-4 py-3 text-slate-700 bg-white-300 hover:bg-indigo-500 hover:text-gray-100">{task ? "Save" : "Add"}</button>
                  <button type="button" className="rounded-xl border border-slate-200 px-4 py-3 text-slate-700 bg-white-300 hover:bg-indigo-500 hover:text-gray-100" onClick={onCancel}>Cancel</button>
             </div>
             </form>

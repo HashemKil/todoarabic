@@ -8,7 +8,7 @@ import store from "./redux/store/store.js";
 
 store.subscribe(() => {
   console.log("store changed", store.getState());
-})
+});
 console.log(store);
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
