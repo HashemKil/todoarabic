@@ -1,23 +1,25 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import {BrowserRouter} from 'react-router-dom'
-import './index.css'
-import App from './App.tsx'
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import {BrowserRouter} from 'react-router-dom';
+import './index.css';
+import App from './App.tsx';
 import { Provider } from 'react-redux';
 import { combineReducers, createStore, applyMiddleware } from 'redux';
 import createSagaMiddleware from 'redux-saga';
-import myReducer from './reducer';
-import mySaga from './sagas';
+import taskReducer from './redux/reducers/taskReducer.js';
+import taskSaga from '.redux/sagas/taskSaga.js';
 
 const sagaMiddleWare = createSagaMiddleware();
-const rootReducer = combineReducers({myReducer});
+const rootReducer = combineReducers({taskReducer});
 const store = createStore(rootReducer, applyMiddleware(sagaMiddleWare));
-sagaMiddleWare.run(mySaga);
+sagaMiddleWare.run(taskSaga);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
+    <Provider store={store}>
     <BrowserRouter>
     <App />
     </BrowserRouter>
+    </Provider>
   </StrictMode>,
 )
