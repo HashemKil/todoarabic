@@ -13,7 +13,6 @@ const sagaMiddleware = createSagaMiddleware();
 const store = createStore(reducer, applyMiddleware(sagaMiddleware));
 sagaMiddleware.run(rootSaga);
 
-console.log(store);
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <Provider store={store}>

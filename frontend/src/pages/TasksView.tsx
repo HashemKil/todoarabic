@@ -1,23 +1,35 @@
 import SummaryCards from "../components/SummaryCards";
-import { faketasks } from "../data/taskData";
 import Filters from "../components/Filter";
 import TaskList from "../components/TaskList";
 import { FaPlus, FaTrash} from "react-icons/fa";
-import { useState } from "react";
 import TaskModals from "../components/TaskModals";
 import TaskForm from "../components/TaskForm";
-import type { Task, TaskInput } from "../types/taskType";
+import type { Task } from "../types/taskType";
+import { useEffect, useState } from "react";
+import { connect } from "react-redux";
+import { bindActionCreators, type Dispatch } from "redux";
+import * as taskActionCreators from "../redux/actionCreators/taskActions";
+
+interface Props{
+    tasks: Task[];
+    isFetching: boolean;
+    error: string | null;
+    taskActions: typeof taskActionCreators;
+}
 
 
-const TasksView = () => {
+const TasksView = ({tasks, isFetching, error, taskActions}:Props) => {
     const [open, setOpen] = useState(false);
     const [editTask, setEditTask]=useState<Task | null>(null);
     const [deleteTask, setDeleteTask] = useState<Task | null>(null);
+    useEffect(() => {
+        taskActions.getTasks();
+    }, [taskActions]);
 
 
-    const total = faketasks.length;
+    const total = tasks.length;
     let completed = 0;
-    for(const task of faketasks){
+    for(const task of tasks){
         if(task.status === "completed")
             completed = completed+1;
     }
@@ -33,12 +45,11 @@ const TasksView = () => {
         setEditTask(task);
         setOpen(true);
     };
-    const handlingSave = (data : TaskInput) => {
-        console.log("save", data);
-        setOpen(false);
-    };
+
     const handlingConfirmDelete = () => {
-        console.log("delete", deleteTask);
+        if(deleteTask){
+            taskActions.deleteTasks(deleteTask.id);
+        }
         setDeleteTask(null);
     };
     return(
@@ -64,9 +75,9 @@ const TasksView = () => {
         </div>
         
             <Filters/>
-            <TaskList tasks={faketasks} onEdit={openEdit} onDelete={setDeleteTask}/>
+            <TaskList tasks={tasks} onEdit={openEdit} onDelete={setDeleteTask}/>
         
-        <TaskModals open={open} onClose={() => setOpen(false)}> {open && (<TaskForm task={editTask} onSave={handlingSave} onCancel={()=>setOpen(false)} />)}</TaskModals>
+        <TaskModals open={open} onClose={() => setOpen(false)}> {open && (<TaskForm task={editTask} onCancel={()=>setOpen(false)} />)}</TaskModals>
         <TaskModals open={deleteTask !== null} onClose={() => setDeleteTask(null)}>
             <FaTrash size={40} color="red" className="mx-auto"/>
             <div className="mx-auto my-4 w-56 text-center">
@@ -83,4 +94,18 @@ const TasksView = () => {
     </>
     );
 };
-export default TasksView;
+
+function mapStateToProps(state:any){
+    return{
+        tasks: state.tasks.tasks,
+        isFetching: state.tasks.isFetching,
+        error: state.tasks.error
+    };
+}
+
+function mapDispatchtoProps(dispatch: Dispatch){
+    return{
+        taskActions: bindActionCreators(taskActionCreators, dispatch),
+    };
+}
+export default connect(mapStateToProps, mapDispatchtoProps)(TasksView);

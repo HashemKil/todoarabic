@@ -1,19 +1,19 @@
 import { useState } from "react";
-import type { Priority, Status, Task, TaskInput} from "../types/taskType";
-import { useDispatch } from "react-redux";
-import * as actionCreators from "../redux/actionCreators/taskActions"
+import type { Priority, Status, Task} from "../types/taskType";
+import { connect } from "react-redux";
+import { bindActionCreators, type Dispatch } from "redux";
+import * as taskActionCreators from "../redux/actionCreators/taskActions";
 
 
 
 
 interface Props{
     task: Task | null;
-    onSave: (data: TaskInput) => void;
     onCancel: () => void;
+    taskActions: typeof taskActionCreators;
 }
 
-const TaskForm=({task, onCancel}:Props) => {
-    const dispatch = useDispatch();
+const TaskForm=({task, onCancel, taskActions}:Props) => {
     const [title, setTitle] = useState(task? task.title : "");
     const [description, setDescription] = useState(task? task.description : "");
     const [priority, setpriority] = useState<Priority>(task? task.priority : "low");
