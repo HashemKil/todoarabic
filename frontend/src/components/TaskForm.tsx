@@ -1,10 +1,9 @@
 import { useState } from "react";
 import type { Priority, Status, Task, TaskInput} from "../types/taskType";
 import { useDispatch } from "react-redux";
-import { addTask, taskSlice } from "../redux/taskSlice";
+import * as actionCreators from "../redux/actionCreators/taskActions"
 
 
- const dispatch = useDispatch();
 
 
 interface Props{
@@ -13,7 +12,8 @@ interface Props{
     onCancel: () => void;
 }
 
-const TaskForm=({task, onSave, onCancel}:Props) => {
+const TaskForm=({task, onCancel}:Props) => {
+    const dispatch = useDispatch();
     const [title, setTitle] = useState(task? task.title : "");
     const [description, setDescription] = useState(task? task.description : "");
     const [priority, setpriority] = useState<Priority>(task? task.priority : "low");
@@ -24,7 +24,9 @@ const TaskForm=({task, onSave, onCancel}:Props) => {
         event.preventDefault();
         const data = {title, description, priority, dueDate, status};
         
-        onSave({});
+        if(task){dispatch(actionCreators.updateTasks(task.id, data));}
+        else{dispatch(actionCreators.addTasks(data));}
+        onCancel();
     };
     return(
         <>
@@ -59,8 +61,8 @@ const TaskForm=({task, onSave, onCancel}:Props) => {
                     </select>
                 </div>
             <div className="flex gap-2 justify-center mt-10">
-                 <button onClick = {() => dispatch(addTask(task))} type="submit" className="rounded-xl border border-slate-200 px-4 py-3 text-slate-700 bg-white-300 hover:bg-indigo-500 hover:text-gray-100">{task ? "Save" : "Add"}</button>
-                 <button type="button" className="rounded-xl border border-slate-200 px-4 py-3 text-slate-700 bg-white-300 hover:bg-indigo-500 hover:text-gray-100" onClick={onCancel}>Cancel</button>
+                 <button type="submit" className="rounded-xl border border-slate-200 px-4 py-3 text-slate-700 bg-white hover:bg-indigo-500 hover:text-gray-100">{task ? "Save" : "Add"}</button>
+                 <button type="button" className="rounded-xl border border-slate-200 px-4 py-3 text-slate-700 bg-white hover:bg-indigo-500 hover:text-gray-100" onClick={onCancel}>Cancel</button>
             </div>
             </form>
         </>

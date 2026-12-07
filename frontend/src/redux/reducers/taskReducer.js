@@ -3,13 +3,13 @@ import * as actionTypes from '../actionTypes/taskActionTypes';
 
 export default (prevState = {tasks: [], isFetching: false, error:null}, action) => {
     switch(action.type){
-        case actionTypes.FETCH_TASK_REQUEST:
+        case actionTypes.FETCH_TASKS_REQUEST:
             return Object.assign({}, prevState, {isFetching : true});
 
-        case actionTypes.FETCH_TASK_SUCCESS:
+        case actionTypes.FETCH_TASKS_SUCCESS:
             return Object.assign({}, prevState, {isFetching : false}, {tasks: action.tasks});
 
-        case actionTypes.FETCH_TASK_FAILURE:
+        case actionTypes.FETCH_TASKS_FAILURE:
             return Object.assign({}, prevState, {isFetching : false}, {error: action.error});
 
         case actionTypes.ADD_TASK_REQUEST:
@@ -25,7 +25,7 @@ export default (prevState = {tasks: [], isFetching: false, error:null}, action) 
             return Object.assign({}, prevState, {isFetching : true});
 
         case actionTypes.UPDATE_TASK_SUCCESS:
-            return Object.assign({}, prevState, {isFetching : false}, {tasks: prevState.tasks.map((task) => task.id === action.tasks.id ? action.tasks : tasks)});
+            return Object.assign({}, prevState, {isFetching : false}, {tasks: prevState.tasks.map((task) => task.id === action.tasks.id ? action.tasks : task)});
 
         case actionTypes.UPDATE_TASK_FAILURE:
             return Object.assign({}, prevState, {isFetching : false}, {error: action.error});

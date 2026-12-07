@@ -19,9 +19,9 @@ function* getTasks() {
 
 
 
-function* addTasks(){
+function* addTasks(action){
     try{
-        let task = yield call(()=>fetch(API_ENDPOINT_TASKS, {method: 'POST', headers:{'Content-Type': 'application/json'}, body: JSON.stringify(actionCreators.tasks)}).then(response=>response.json()));
+        let task = yield call(()=>fetch(API_ENDPOINT_TASKS, {method: 'POST', headers:{'Content-Type': 'application/json'}, body: JSON.stringify(actiontasks)}).then(response=>response.json()));
         yield put(actionCreators.addTasksSuccess(task));
     }
     catch(error){
@@ -30,9 +30,9 @@ function* addTasks(){
 }
 
 
-function* updateTasks(){
+function* updateTasks(action){
     try{
-        let task = yield call(()=>fetch(`${API_ENDPOINT_TASKS}/${actionCreators.id}`, {method: 'PATCH', headers:{'Content-Type': 'application/json'}, body: JSON.stringify(action.tasks)}).then(response=>response.json()));
+        let task = yield call(()=>fetch(`${API_ENDPOINT_TASKS}/${action.id}`, {method: 'PATCH', headers:{'Content-Type': 'application/json'}, body: JSON.stringify(action.tasks)}).then(response=>response.json()));
         yield put(actionCreators.updateTasksSuccess(task));
     }
     catch(error){
@@ -42,7 +42,7 @@ function* updateTasks(){
 
 
 
-function* deleteTasks(){
+function* deleteTasks(action){
     try{
         yield call(()=>fetch(`${API_ENDPOINT_TASKS}/${action.id}`, {method:'DELETE'}));
         yield put(actionCreators.deleteTasksSuccess(action.id));
@@ -50,4 +50,17 @@ function* deleteTasks(){
     catch(error){
         yield put(actionCreators.deleteTasksError(error.message));
     }
+}
+
+export function* getTasksTakeLatest(){
+    yield takeLatest(actionTypes.FETCH_TASKS_REQUEST,getTasks);
+}
+export function* addTasksTakeEvery(){
+    yield takeEvery(actionTypes.ADD_TASK_REQUEST, addTasks);
+}
+export function* updateTasksTakeEvery(){
+    yield takeEvery(actionTypes.UPDATE_TASK_REQUEST, updateTasks);
+}
+export function* deleteTasksTakeEvery() {
+    yield takeEvery(actionTypes.DELETE_TASK_REQUEST, deleteTasks);
 }
