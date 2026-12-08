@@ -1,6 +1,7 @@
 import { Sequelize } from "sequelize-typescript";
 import dotenv from "dotenv";
 import {Task} from "../models/taskModel"
+import { User } from "../models/userModel";
 
 dotenv.config(); //puts .env detials into process.env (object)
 
@@ -18,7 +19,7 @@ export class Database{
         //putting the values inside with the backupvalues || incase of any error.
         dialect: "postgres",
         logging: false,
-        models: [Task]
+        models: [User, Task]
     });
 }
 

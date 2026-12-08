@@ -1,6 +1,7 @@
-import {Table, Column, Model, DataType, AllowNull, PrimaryKey, AutoIncrement} from "sequelize-typescript";
+import {Table, Column, Model, DataType, AllowNull, PrimaryKey, AutoIncrement, HasMany, ForeignKey} from "sequelize-typescript";
 import { UserAttribs} from "../types/user"; 
 import {Optional} from "sequelize"; 
+import { Task } from "./taskModel";
 
 
 type UserAttributesOptional = Optional<UserAttribs, 'id' |'createdAt' |'updatedAt'>; //this says we dont need to fill them in because the DB will do it by itself.
@@ -31,4 +32,8 @@ export class User extends Model<UserAttribs, UserAttributesOptional>{
         allowNull: false
     })
     password!:string;
+
+    @HasMany(()=> Task)
+    tasks!: Task[];
 }
+
