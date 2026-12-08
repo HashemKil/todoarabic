@@ -22,7 +22,7 @@ const TasksView = ({tasks, isFetching, error, taskActions}:Props) => {
     const [open, setOpen] = useState(false);
     const [editTask, setEditTask]=useState<Task | null>(null);
     const [deleteTask, setDeleteTask] = useState<Task | null>(null);
-    useEffect(() => {
+    useEffect(() => { // fetches the tasks at the start of the page
         taskActions.getTasks();
     }, [taskActions]);
 

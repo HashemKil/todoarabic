@@ -5,3 +5,5 @@ const reducer = combineReducers({
     tasks:taskReducer
 });
 export default reducer;
+
+//set up root reducer

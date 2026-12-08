@@ -20,6 +20,8 @@ function* getTasks() {
 
 function* addTasks(action){
     try{
+        console.log("shakir AG");
+        
         let task = yield call(()=>fetch(API_ENDPOINT_TASKS, {method: 'POST', headers:{'Content-Type': 'application/json'}, body: JSON.stringify(action.tasks)}).then(response=>response.json()));
         yield put(actionCreators.addTasksSuccess(task));
     }

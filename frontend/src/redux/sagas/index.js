@@ -8,3 +8,4 @@ export default function* rootSaga(){
         deleteTasksTakeEvery()
     ]);
 }
+//setup the root saga//
