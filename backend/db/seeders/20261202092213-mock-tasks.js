@@ -12,6 +12,7 @@ module.exports = {
           priority: 'high',
           dueDate: '2026-11-24',
           status: 'in_progress',
+          userId: 1,
           createdAt: forCurrent,
           updatedAt: forCurrent
         },
@@ -21,6 +22,7 @@ module.exports = {
           priority: 'medium',
           dueDate: '2026-11-25',
           status: 'todo',
+          userId: 1,
           createdAt: forCurrent,
           updatedAt: forCurrent
         },
@@ -30,6 +32,7 @@ module.exports = {
           priority: 'medium',
           dueDate: '2026-11-26',
           status: 'todo',
+          userId: 1,
           createdAt: forCurrent,
           updatedAt: forCurrent
         },
@@ -39,6 +42,7 @@ module.exports = {
           priority: 'high',
           dueDate: '2026-11-27',
           status: 'completed',
+          userId: 1,
           createdAt: forCurrent,
           updatedAt: forCurrent
         }
