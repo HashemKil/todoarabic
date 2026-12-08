@@ -6,8 +6,8 @@ import { TaskService } from "./services/taskService";
 import { TaskController } from "./controller/taskControllers";
 import { startRouter } from "./routes/taskRoutes";
 
-
-
+require('dotenv').config()
+const jwt = require('jsonwebtoken');
 const app = express();
 
 const taskRepository = new TaskRepository();
@@ -16,10 +16,14 @@ const taskController = new TaskController(taskService);
 app.use(cors());
 app.use(express.json());
 
-app.get("/", (req, res) => {
-    res.json({ message: "To do "});
+app.get("/login", (req, res) => {
+    const name = req.body.name;
+    const user = {name : name};
+    const accessToken = jwt.sign(user, process.env.ACCESS_TOKEN_SECRET);
+    res.json({accessToken : accessToken})
 });
 
 app.use('/api/tasks', startRouter(taskController));   
 
 export default app;
+// one to many relationship with the users and the tasks

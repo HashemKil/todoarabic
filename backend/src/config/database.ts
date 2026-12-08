@@ -13,7 +13,7 @@ export class Database{
         database : process.env.DB_NAME || "todo_db",
         username :  process.env.DB_USER || "postgres",
         password :  process.env.DB_PASSWORD || "",
-        Host : process.env.DB_HOST || "localhost",
+        host : process.env.DB_HOST || "localhost",
         port : Number(process.env.DB_PORT) || 5432, //convert into number
         //putting the values inside with the backupvalues || incase of any error.
         dialect: "postgres",
@@ -30,7 +30,14 @@ export class Database{
     }
     public async authenticate(): Promise<void>{
         await this.sequelize.authenticate();
+    }
+    public async connect(): Promise<void>{
+        await this.authenticate();
         console.log("Connected");
+    }
+    public async disconnect(): Promise<void>{
+        await this.sequelize.close();
+        console.log("Disconnected")
     }
 }
 
