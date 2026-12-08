@@ -1,5 +1,6 @@
 import {NavLink} from "react-router-dom";
 import { FaList, FaBook} from "react-icons/fa";
+import { Link } from "react-router-dom";
 
 const activeLink = 'rounded-xl px-4 py-3 bg-indigo-500 text-white';
 const inactiveLink = 'rounded-xl px-4 py-3 text-indigo-100 hover:bg-white/10';
@@ -17,7 +18,7 @@ const Sidebar =()=>{
                 </NavLink>
             </nav>
             <div className="mt-auto">
-                <button className="rounded-xl border border-slate-200 px-4 py-3 text-slate-700 bg-white hover:bg-indigo-500 hover:text-gray-100">Log Out</button>
+                <Link className="block text-center border py-2 px-4 rounded-md mt-2 text-white" to="/login">Log Out</Link>
             </div>
         </aside>
         
