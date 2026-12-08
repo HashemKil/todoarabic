@@ -1,4 +1,4 @@
-import{ Routes, Route, Outlet} from "react-router-dom";
+import{ Routes, Route, Outlet, Navigate} from "react-router-dom";
 import Sidebar from "./components/Sidebar";
 import TasksView from "./pages/TasksView";
 import SummaryView from "./pages/SummaryView";
@@ -6,6 +6,10 @@ import Login from "./pages/Login";
 import Register from "./pages/Register"
 
 function MainLayout(){
+  const token = localStorage.getItem("toke");
+  if(!token){
+    return <Navigate to="/login" replace />;
+  }
   return(
     <div className="bg-indigo-50 flex min-h-screen App">
       <Sidebar/>
@@ -26,7 +30,6 @@ function App(){
         <Route path = "/" element={<TasksView/>}/>
         <Route path = "/summary" element={<SummaryView/>}/>
        </Route>
-
       </Routes>
   );
 }
