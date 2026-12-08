@@ -9,7 +9,7 @@ export class UserController{
     constructor(userService: UserService){
         this.userService = userService;
     }
-     registerUser = async(req: Request, res: Response) => {
+     register = async(req: Request, res: Response) => {
         const data: RegisterInput = req.body;
         const newUser = await this.userService.register(data);
         res.status(201).json({id:newUser.id, name:newUser.name, email: newUser.email});
@@ -19,4 +19,5 @@ export class UserController{
         const data: LoginInput = req.body;
         const token = await this.userService.login(data);
         res.status(200).json({token: token});
+       }
 }

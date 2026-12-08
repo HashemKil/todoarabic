@@ -5,18 +5,25 @@ import { TaskRepository } from "./repositories/taskRepository";
 import { TaskService } from "./services/taskService";
 import { TaskController } from "./controller/taskControllers";
 import { startRouter } from "./routes/taskRoutes";
+import { UserRepository } from "./repositories/userRepository";
+import { UserService } from "./services/userService";
+import { UserController } from "./controller/userControllers";
+import { startUserRouter } from "./routes/userRoutes";
 
 const app = express();
 
 const taskRepository = new TaskRepository();
 const taskService = new TaskService(taskRepository);
 const taskController = new TaskController(taskService);
+const userRepository = new UserRepository();
+const userService = new UserService(userRepository);
+const userController = new UserController(userService);
 app.use(cors());
 app.use(express.json());
 
 
 
-
+app.use('/api/auth', startUserRouter(userController));
 app.use('/api/tasks', startRouter(taskController));   
 
 export default app;

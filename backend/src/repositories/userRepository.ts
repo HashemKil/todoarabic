@@ -12,7 +12,7 @@ export class UserRepository{
         return User.findOne({ where: {email:email}});
     }
 
-     async  create(data: RegisterInput): Promise<void>{ 
+     async  create(data: RegisterInput): Promise<User>{ 
         await User.create(data);
     }
 }
