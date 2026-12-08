@@ -6,8 +6,6 @@ import { TaskService } from "./services/taskService";
 import { TaskController } from "./controller/taskControllers";
 import { startRouter } from "./routes/taskRoutes";
 
-require('dotenv').config()
-const jwt = require('jsonwebtoken');
 const app = express();
 
 const taskRepository = new TaskRepository();
