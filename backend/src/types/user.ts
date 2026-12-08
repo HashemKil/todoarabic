@@ -3,6 +3,7 @@ export interface UserAttribs{ //what it will be like when it comes out of db
         name: string;
         email: string;
         password: string;
+        token: String;
         createdAt? : Date;
         updatedAt? : Date;
 }

@@ -24,7 +24,8 @@ export class User extends Model<UserAttribs, UserAttributesOptional>{
     name!:string;
     @Column({
         type:DataType.STRING,
-        allowNull:false
+        allowNull:false,
+        unique:true
     })
     email!:string;
     @Column({

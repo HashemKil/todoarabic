@@ -1,17 +1,16 @@
 import { Request, Response } from "express";
-import * as userService from "../services/userService"
 import express from "express";
-import { MakeUserInput, UpdateUser } from "../types/user";
+import { RegisterInput, LoginInput } from "../types/user";
 import { UserService } from "../services/userService";
 //make class and inject inside it the service
 
 
 export class UserController{
-    private userService:Userservice;
+    private userService:UserService;
     constructor(userService: UserService){
         this.userService = userService;
     }
-     makeuser = async(req: Request, res: Response) => {
+     registerUser = async(req: Request, res: Response) => {
         const data: MakeUserInput = req.body;
         const newUser = await this.userService.createUser(data);
         res.status(201).json(newUser);

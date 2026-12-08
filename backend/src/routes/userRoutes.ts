@@ -5,7 +5,7 @@ import { UserController } from "../controller/userControllers";
 export const startRouter = (userController : UserController) => {
     const userrouter = Router();
 
-    userrouter.post('/', userController.makeUser);
+    userrouter.post('/signup', userController.registerUser);
 
     userrouter.get('/', userController.getUsers);
 

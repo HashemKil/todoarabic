@@ -16,12 +16,8 @@ const taskController = new TaskController(taskService);
 app.use(cors());
 app.use(express.json());
 
-app.get("/login", (req, res) => {
-    const name = req.body.name;
-    const user = {name : name};
-    const accessToken = jwt.sign(user, process.env.ACCESS_TOKEN_SECRET);
-    res.json({accessToken : accessToken})
-});
+
+
 
 app.use('/api/tasks', startRouter(taskController));   
 

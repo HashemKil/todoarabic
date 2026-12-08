@@ -39,7 +39,7 @@ export class Task extends Model<TaskAttribs, TaskAttributesOptional>{
         type:DataType.DATEONLY,
         allowNull:false
     })
-    dueDate!: String;
+    dueDate!: string;
     @Column({
         type:DataType.ENUM("todo", "in_progress", "completed"),
         allowNull:false
