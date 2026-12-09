@@ -41,5 +41,10 @@ export class UserController{
             secure: false,
             maxAge : 24*60*60*1000
         });
-        res.status(200).json({id: attempt.user.id, name: attempt.user.name, email: attempt.user.email})
+        res.status(200).json({id: attempt.user.id, name: attempt.user.name, email: attempt.user.email});
+    }
+        logout = async(req: Request, res: Response) => {
+            res.clearCookie("token", {httpOnly : true, sameSite: "lax", secure:false});
+            res.status(200).json({message: "logged out"});
+        }
 }
