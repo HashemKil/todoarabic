@@ -9,6 +9,7 @@ import { UserRepository } from "./repositories/userRepository";
 import { UserService } from "./services/userService";
 import { UserController } from "./controller/userControllers";
 import { startUserRouter } from "./routes/userRoutes";
+import { authenticationWare } from "./middleware/authenticationWare";
 
 const app = express();
 
@@ -20,6 +21,7 @@ const userService = new UserService(userRepository);
 const userController = new UserController(userService);
 app.use(cors());
 app.use(express.json());
+app.use('/api/tasks', authenticationWare, startRouter(taskController));
 
 
 

@@ -13,18 +13,18 @@ export class TaskController{
     }
      makeTask = async(req: Request, res: Response) => {
         const data: MakeTaskInput = req.body;
-        const newTask = await this.taskService.createTask(data);
+        const newTask = await this.taskService.createTask(data, req.userId!);
         res.status(201).json(newTask);
     }
 
        getTasks = async(req: Request, res: Response) => {
-        const tasks = await this.taskService.getAllTasks();
+        const tasks = await this.taskService.getAllTasks(req.userId!);
         res.status(200).json(tasks);
     }
 
        getTaskById = async(req:Request, res:Response) =>{
         const id = Number(req.params.id);
-        const task = await this.taskService.getTasksByID(id);
+        const task = await this.taskService.getTasksByID(id, req.userId!);
         if(!task){
             res.status(404).json({message:"invalid"});
             return;
@@ -45,7 +45,7 @@ export class TaskController{
 
        deleteTasks = async(req:Request, res: Response)=>{
         const id = Number(req.params.id);
-        const deleted = await this.taskService.deleteTasks(id);
+        const deleted = await this.taskService.deleteTasks(id, req.userId!);
         if(!deleted){
             res.status(404).json({message:"invalid"});
             return;

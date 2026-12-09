@@ -15,7 +15,7 @@ export class UserService{
      
      async  register(data: RegisterInput): Promise<User | null>{
         const existing = await this.userRepository.findByEmail(data.email);
-        if(existing) null;
+        if(existing) return null;
         const hashedPassword = await bcrypt.hash(data.password, 10);
         return this.userRepository.create({
             name: data.name,

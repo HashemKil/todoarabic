@@ -10,26 +10,26 @@ export class TaskService{
     constructor(taskRepository: TaskRepository){
         this.taskRepository = taskRepository;
     }
-     async  getAllTasks(): Promise<Task[]> {
-        return this.taskRepository.findAll();
+     async  getAllTasks(userId: number): Promise<Task[]> {
+        return this.taskRepository.findAll(userId);
     }
 
-     async  getTasksByID(id:number): Promise<Task | null>{
-        return this.taskRepository.findById(id);
+     async  getTasksByID(id:number, userId:number): Promise<Task | null>{
+        return this.taskRepository.findById(id, userId);
     }
 
-     async  createTask(data: MakeTaskInput): Promise<Task>{
-        return this.taskRepository.create(data);
+     async  createTask(data: MakeTaskInput, userId:number): Promise<Task>{
+        return this.taskRepository.create(data, userId);
     }
 
-     async  updateTask(id:number, data:UpdateTask): Promise<Task|null>{
-        const task = await this.taskRepository.findById(id);
+     async  updateTask(id:number, data:UpdateTask, userId:number): Promise<Task|null>{
+        const task = await this.taskRepository.findById(id, userId);
         if(!task) return null;
         return this.taskRepository.update(task,data);
     }
 
-     async  deleteTasks(id:number): Promise<boolean>{
-        const task = await this.getTasksByID(id);
+     async  deleteTasks(id:number, userId:number): Promise<boolean>{
+        const task = await this.findById(id, userId);
         if(!task) return false;
         await this.taskRepository.remove(task);
         return true;

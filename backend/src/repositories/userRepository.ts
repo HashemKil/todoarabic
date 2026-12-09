@@ -13,6 +13,6 @@ export class UserRepository{
     }
 
      async  create(data: RegisterInput): Promise<User>{ 
-        await User.create(data);
+        return User.create(data);
     }
 }

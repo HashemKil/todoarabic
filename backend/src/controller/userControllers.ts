@@ -12,12 +12,20 @@ export class UserController{
      register = async(req: Request, res: Response) => {
         const data: RegisterInput = req.body;
         const newUser = await this.userService.register(data);
-        res.status(201).json({id:newUser.id, name:newUser.name, email: newUser.email});
+        if(!newUser){
+            res.status(409).json({message: "Email invalid"});
+            return;
+        }
+        res.status(201).json({id: newUser.id, name:newUser.name, email: newUser.email});
     }
 
        login = async(req: Request, res: Response) => {
         const data: LoginInput = req.body;
         const token = await this.userService.login(data);
+        if(!token){
+            res.status(401).json({message: "invalid credentials"});
+            return;
+        }
         res.status(200).json({token: token});
        }
 }
