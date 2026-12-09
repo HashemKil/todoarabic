@@ -13,7 +13,7 @@ const Sidebar =()=>{
     return (
         <>
         <aside className="w-64 bg-indigo-800 px-4 py-8 flex flex-col">
-            <h1 className="mb-10 px-2 text-2xl font-bold text-white">{user.name}'s To Do List</h1>
+            <h1 className="mb-10 px-2 text-2xl font-bold text-white">{user?.name}'s To Do List</h1>
             <nav className = "flex flex-col gap-2"> 
                 <NavLink to="/" end  className={({isActive}) => (isActive ? activeLink : inactiveLink)}>
                     <div className="justify flex"><FaList size={20}/> <p className="px-3">Tasks</p></div>
