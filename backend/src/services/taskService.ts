@@ -29,7 +29,7 @@ export class TaskService{
     }
 
      async  deleteTasks(id:number, userId:number): Promise<boolean>{
-        const task = await this.findById(id, userId);
+        const task = await this.taskRepository.findById(id, userId);
         if(!task) return false;
         await this.taskRepository.remove(task);
         return true;

@@ -22,11 +22,7 @@ const userController = new UserController(userService);
 app.use(cors());
 app.use(express.json());
 app.use('/api/tasks', authenticationWare, startRouter(taskController));
-
-
-
 app.use('/api/auth', startUserRouter(userController));
-app.use('/api/tasks', startRouter(taskController));   
 
 export default app;
 // one to many relationship with the users and the tasks

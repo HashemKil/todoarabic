@@ -12,6 +12,9 @@ export class UserService{
     constructor(userRepository: UserRepository){
         this.userRepository = userRepository;
     }
+    async getMe(id:number): Promise<User | null>{
+        return this.userRepository.findById(id);
+    }
      
      async  register(data: RegisterInput): Promise<User | null>{
         const existing = await this.userRepository.findByEmail(data.email);
