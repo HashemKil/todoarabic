@@ -8,7 +8,7 @@ const API_ENDPOINT_TASKS = 'http://localhost:3000/api/tasks';
 
 function* getTasks() {
     try{
-        let tasks = yield call(() => fetch(API_ENDPOINT_TASKS).then(response => response.json()));
+        let tasks = yield call(() => fetch(API_ENDPOINT_TASKS, {credentials: 'include'}).then(response => response.json()));
         yield put(actionCreators.getTasksSuccess(tasks));
     }
     catch(error){
@@ -22,7 +22,7 @@ function* addTasks(action){
     try{
         console.log("shakir AG");
         
-        let task = yield call(()=>fetch(API_ENDPOINT_TASKS, {method: 'POST', headers:{'Content-Type': 'application/json'}, body: JSON.stringify(action.tasks)}).then(response=>response.json()));
+        let task = yield call(()=>fetch(API_ENDPOINT_TASKS, {method: 'POST', headers:{'Content-Type': 'application/json'}, credentials: 'include', body: JSON.stringify(action.tasks)}).then(response=>response.json()));
         yield put(actionCreators.addTasksSuccess(task));
     }
     catch(error){
@@ -45,7 +45,7 @@ function* updateTasks(action){
 
 function* deleteTasks(action){
     try{
-        yield call(()=>fetch(`${API_ENDPOINT_TASKS}/${action.id}`, {method:'DELETE'}));
+        yield call(()=>fetch(`${API_ENDPOINT_TASKS}/${action.id}`, {method:'DELETE', credentials:'include'}));
         yield put(actionCreators.deleteTasksSuccess(action.id));
     }
     catch(error){

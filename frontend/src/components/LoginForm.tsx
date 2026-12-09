@@ -1,6 +1,21 @@
-import { Link } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { Link, Navigate} from "react-router-dom";
+import * as authenticateActions from "../redux/actionCreators/authenticateActoins";
+import { useState } from "react";
+
 
 const LoginForm = () => {
+    const dispatch = useDispatch();
+    const {user, error} = useSelector((state: any)=>state.auth);
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const handleSubmit = (event: React.FormEvent)=>{
+        event.preventDefault();
+        dispatch(authenticateActions. login(email, password));
+    };
+    if(user){
+        return <Navigate to="/" replace/>;
+    }
     return(
         <>
             <div className="flex flex-col items-center justify-center h-screen">

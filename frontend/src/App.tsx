@@ -1,13 +1,16 @@
 import{ Routes, Route, Outlet, Navigate} from "react-router-dom";
+import { UseDispatch, UseSelector} from "react-redux";
 import Sidebar from "./components/Sidebar";
 import TasksView from "./pages/TasksView";
 import SummaryView from "./pages/SummaryView";
 import Login from "./pages/Login";
 import Register from "./pages/Register"
+import { useEffect } from "react";
 
 function MainLayout(){
-  const token = localStorage.getItem("toke");
-  if(!token){
+  const {user, checked} = useSelector((state: any) => state.auth);
+  if(!checked) return <p>Loading</p>
+  if(!user){
     return <Navigate to="/login" replace />;
   }
   return(
@@ -22,6 +25,10 @@ function MainLayout(){
   );
 }
 function App(){
+  const dispatch = useDispatch();
+  useEffect(()=> {
+    dispatch(AuthenticatorAssertionResponse.getMe());
+  }, [dispatch]);
   return (
     <Routes>
       <Route path ="/login" element ={<Login/>} />

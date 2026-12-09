@@ -1,10 +1,14 @@
 import {NavLink} from "react-router-dom";
 import { FaList, FaBook} from "react-icons/fa";
 import { Link } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import * as authenticateActions from "../redux/actionCreators/authenticateActoins";
 
 const activeLink = 'rounded-xl px-4 py-3 bg-indigo-500 text-white';
 const inactiveLink = 'rounded-xl px-4 py-3 text-indigo-100 hover:bg-white/10';
 const Sidebar =()=>{
+    const dispatch = useDispatch();
+    const user = useSelector((state: any) => state.auth.user);
     return (
         <>
         <aside className="w-64 bg-indigo-800 px-4 py-8 flex flex-col">
@@ -18,7 +22,7 @@ const Sidebar =()=>{
                 </NavLink>
             </nav>
             <div className="mt-auto">
-                <Link className="block text-center border py-2 px-4 rounded-md mt-2 text-white" to="/login">Log Out</Link>
+                <Link onClick={() => dispatch(authenticateActions.logout())} className="block text-center border py-2 px-4 rounded-md mt-2 text-white" to="/login">Log Out</Link>
             </div>
         </aside>
         
