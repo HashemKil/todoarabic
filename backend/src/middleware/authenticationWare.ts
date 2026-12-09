@@ -20,3 +20,6 @@ export const authenticationWare = (req: AuthenticationRequest, res: Response, ne
         res.status(401).json({message: "invalid token"});
     }
 };
+
+//modify to be in the cookie & the hwole flow through the cookie
+//checks if the user is bearer of a token by slicing up the received header, if it has the jwt then provide , runs at every request

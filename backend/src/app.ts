@@ -10,6 +10,7 @@ import { UserService } from "./services/userService";
 import { UserController } from "./controller/userControllers";
 import { startUserRouter } from "./routes/userRoutes";
 import { authenticationWare } from "./middleware/authenticationWare";
+import cookieParser from "cookie-parser";
 
 const app = express();
 
@@ -19,10 +20,14 @@ const taskController = new TaskController(taskService);
 const userRepository = new UserRepository();
 const userService = new UserService(userRepository);
 const userController = new UserController(userService);
-app.use(cors());
+app.use(cors({
+    origin: "http://localhost:5173",
+    credentials:true //cookies will now be sent and received
+}));
 app.use(express.json());
 app.use('/api/tasks', authenticationWare, startRouter(taskController));
 app.use('/api/auth', startUserRouter(userController));
+app.use(cookieParser()); //will fill the req.cookies
 
 export default app;
 // one to many relationship with the users and the tasks

@@ -16,9 +16,9 @@ export class UserController{
             res.status(404).json({message:"user not foud"});
             return;
         }
-        res.status(200);
+        res.status(200).json({id : user.id, name: user.name, email: user.email});
     }
-     register = async(req: Request, res: Response) => {
+     register = async(req: Request, res: Response) => { //if good data -> 201, else 409
         const data: RegisterInput = req.body;
         const newUser = await this.userService.register(data);
         if(!newUser){
@@ -28,13 +28,18 @@ export class UserController{
         res.status(201).json({id: newUser.id, name:newUser.name, email: newUser.email});
     }
 
-       login = async(req: Request, res: Response) => {
+       login = async(req: Request, res: Response) => { //if good data -> 200, 401
         const data: LoginInput = req.body;
-        const token = await this.userService.login(data);
-        if(!token){
+        const attempt = await this.userService.login(data);
+        if(!attempt){
             res.status(401).json({message: "invalid credentials"});
             return;
         }
-        res.status(200).json({token: token});
-       }
+        res.cookie("token", attempt.token,{
+            httpOnly: true,
+            sameSite: "lax",
+            secure: false,
+            maxAge : 24*60*60*1000
+        });
+        res.status(200).json({id: attempt.user.id, name: attempt.user.name, email: attempt.user.email})
 }

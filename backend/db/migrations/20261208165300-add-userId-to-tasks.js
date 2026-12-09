@@ -3,14 +3,14 @@
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
   async up (queryInterface, Sequelize) {
-    await queryInterface.addColumn('tasks', 'userId' , {
+    await queryInterface.addColumn('tasks', 'userId' , { // tasks already exist so just add the columns do it
       type: Sequelize.INTEGER,
       allowNull: false,
-      references: {
+      references: { //the foreign key and connecting them
         model: 'users',
         key: 'id'
       },
-      onDelete: 'CASCADE'
+      onDelete: 'CASCADE' //if users deleted, so does the task.
     });
   },
 

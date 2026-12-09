@@ -12,11 +12,11 @@ export class UserService{
     constructor(userRepository: UserRepository){
         this.userRepository = userRepository;
     }
-    async getMe(id:number): Promise<User | null>{
+    async getMe(id:number): Promise<User | null>{ //finds the user
         return this.userRepository.findById(id);
     }
      
-     async  register(data: RegisterInput): Promise<User | null>{
+     async  register(data: RegisterInput): Promise<User | null>{ //check if email taken, if not encrypt password and and store it as the value.
         const existing = await this.userRepository.findByEmail(data.email);
         if(existing) return null;
         const hashedPassword = await bcrypt.hash(data.password, 10);
@@ -28,7 +28,7 @@ export class UserService{
     }
 
 
-    async login(data: LoginInput):Promise<string | null>{
+    async login(data: LoginInput):Promise<string | null>{ //check if email exists, then check the password with the hashed, if correct then give token, if not then give nothing back.
         const user = await this.userRepository.findByEmail(data.email);
         if(!user) return null;
         const correct = await bcrypt.compare(data.password, user.password);
@@ -38,7 +38,7 @@ export class UserService{
           process.env.JWT_SECRET as string,
           { expiresIn: "1d"}  
         );
-        return token;
+        return {user: user, token : token};
     }
     
 }
