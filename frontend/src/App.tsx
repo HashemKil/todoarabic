@@ -1,11 +1,12 @@
 import{ Routes, Route, Outlet, Navigate} from "react-router-dom";
-import { UseDispatch, UseSelector} from "react-redux";
+import { useDispatch, useSelector} from "react-redux";
 import Sidebar from "./components/Sidebar";
 import TasksView from "./pages/TasksView";
 import SummaryView from "./pages/SummaryView";
 import Login from "./pages/Login";
 import Register from "./pages/Register"
 import { useEffect } from "react";
+import * as authenticateActions from "./redux/actionCreators/authenticateActions"
 
 function MainLayout(){
   const {user, checked} = useSelector((state: any) => state.auth);
@@ -27,7 +28,7 @@ function MainLayout(){
 function App(){
   const dispatch = useDispatch();
   useEffect(()=> {
-    dispatch(AuthenticatorAssertionResponse.getMe());
+    dispatch(authenticateActions.getMe());
   }, [dispatch]);
   return (
     <Routes>

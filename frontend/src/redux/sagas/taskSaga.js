@@ -33,7 +33,7 @@ function* addTasks(action){
 
 function* updateTasks(action){
     try{
-        let task = yield call(()=>fetch(`${API_ENDPOINT_TASKS}/${action.id}`, {method: 'PATCH', headers:{'Content-Type': 'application/json'}, body: JSON.stringify(action.tasks)}).then(response=>response.json()));
+        let task = yield call(()=>fetch(`${API_ENDPOINT_TASKS}/${action.id}`, {method: 'PATCH', headers:{'Content-Type': 'application/json'}, credentials : 'include' ,body: JSON.stringify(action.tasks)}).then(response=>response.json()));
         yield put(actionCreators.updateTasksSuccess(task));
     }
     catch(error){
