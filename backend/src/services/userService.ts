@@ -28,7 +28,7 @@ export class UserService{
     }
 
 
-    async login(data: LoginInput):Promise<string | null>{ //check if email exists, then check the password with the hashed, if correct then give token, if not then give nothing back.
+    async login(data: LoginInput):Promise<{user: User ; token: string} | null>{ //check if email exists, then check the password with the hashed, if correct then give token, if not then give nothing back.
         const user = await this.userRepository.findByEmail(data.email);
         if(!user) return null;
         const correct = await bcrypt.compare(data.password, user.password);

@@ -25,9 +25,9 @@ app.use(cors({
     credentials:true //cookies will now be sent and received
 }));
 app.use(express.json());
+app.use(cookieParser()); //will fill the req.cookies
 app.use('/api/tasks', authenticationWare, startRouter(taskController));
 app.use('/api/auth', startUserRouter(userController));
-app.use(cookieParser()); //will fill the req.cookies
 
 export default app;
 // one to many relationship with the users and the tasks
