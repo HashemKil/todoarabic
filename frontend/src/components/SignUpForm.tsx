@@ -47,7 +47,7 @@ const SignUpForm = () => {
                     </div>
                     <div className="flex space-x-4 mb-4">
                     <label className="text-white" htmlFor="password">Confirm Password:</label>
-                    <input onChange={(e)=> setConfirm(e.target.value)}  className="bg-white text-black border-0 rounded-md p-2 w-1/2" id="cpassword" type="password" required value={password}/>
+                    <input onChange={(e)=> setConfirm(e.target.value)}  className="bg-white text-black border-0 rounded-md p-2 w-1/2" id="cpassword" type="password" required value={confirm}/>
                     </div>
                     
                     <button type = "submit" className="border py-2 px-4 rounded-md text-white">Confirm</button>

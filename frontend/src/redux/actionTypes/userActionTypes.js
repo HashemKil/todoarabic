@@ -10,6 +10,6 @@ export const GET_ME_REQUEST = 'auth/GET_ME_REQUEST';
 export const GET_ME_SUCCESS = 'auth/GET_ME_SUCCESS';
 export const GET_ME_FAILURE = 'auth/GET_ME_FAILURE';
 
-export const LOGOUT_REQUEST= 'auth/LOGIN_REQUEST';
+export const LOGOUT_REQUEST= 'auth/LOGOUT_REQUEST';
 export const LOGOUT_SUCCESS = 'auth/LOGOUT_SUCCESS';
 

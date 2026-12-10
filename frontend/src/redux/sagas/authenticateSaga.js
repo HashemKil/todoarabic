@@ -25,7 +25,7 @@ function* login(action){
 }
 function* register(action){
     try{
-        const response= yield call(()=> fetch(`${API_ENDPOINTS_AUTH}/register`, {
+        const response= yield call(()=> fetch(`${API_ENDPOINT_AUTH}/register`, {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify({name: action.name, email: action.email, password: action.password}),
