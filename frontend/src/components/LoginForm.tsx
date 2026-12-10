@@ -24,11 +24,11 @@ const LoginForm = () => {
                 <form onSubmit={handleSubmit} className="flex flex-col" > 
                     <div className="flex space-x-4 mb-4">
                     <label className="text-white" htmlFor="email">Email:</label>
-                    <input className="ml-8 bg-white text-black border-0 rounded-md p-2 w-1/2 " id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)}/>
+                    <input  onChange={(e) => setEmail(e.target.value)} className="ml-8 bg-white text-black border-0 rounded-md p-2 w-1/2 " id="email" type="email" required value={email} />
                     </div>
                     <div className="flex space-x-4 mb-4">
                     <label className="text-white" htmlFor="password">Password:</label>
-                    <input className="bg-white text-black border-0 rounded-md p-2 w-1/2" id="password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)}/>
+                    <input  onChange={(e) => setPassword(e.target.value)} className="bg-white text-black border-0 rounded-md p-2 w-1/2" id="password" type="password" required value={password}/>
                     </div>
                     
                     <button type="submit" className="border py-2 px-4 rounded-md text-white">Login</button>
